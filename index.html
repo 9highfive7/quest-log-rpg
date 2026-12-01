@@ -1139,6 +1139,37 @@
     .hero-stats dd { font-size: 15px; }
     .modal-actions .rpg-btn { flex: 1; min-height: 48px; }
   }
+  /* ---------- record types ---------- */
+  .tag-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .tag-edit-link { align-self: flex-start; font-size: 13px; color: var(--sky); padding: 4px 6px; min-height: 32px; }
+  .tag-edit-row {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) 220px auto; gap: 8px; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--line);
+  }
+  .tag-edit-row .field-input, .tag-edit-row .eval-select { margin: 0; min-height: 40px; }
+  .tag-icon-btn {
+    width: 44px; height: 44px; display: grid; place-items: center;
+    background: var(--well); border: 2px solid #3c4f73; border-radius: 3px; cursor: pointer;
+  }
+  .tag-icon-btn:hover { border-color: var(--torch); }
+  .tag-icon-btn img { width: 26px; height: 26px; }
+  .tag-del-btn {
+    min-height: 40px; padding: 0 10px; background: none; border: 1px solid var(--line); border-radius: 3px;
+    color: var(--mist); font-size: 13px; cursor: pointer;
+  }
+  .tag-del-btn:hover:not(:disabled) { border-color: var(--ember); color: #ffb0a9; }
+  .tag-del-btn:disabled { opacity: .35; cursor: default; }
+  .tag-add-btn { margin-top: 8px; color: var(--sky); }
+  .tag-add-btn:disabled { opacity: .4; cursor: default; }
+  @media (max-width: 900px) {
+    .tag-col { display: contents; }
+    .tag-edit-link { margin: -6px 0 0; }
+    .tag-edit-row { grid-template-columns: 44px minmax(0, 1fr) auto; }
+    .tag-edit-row .tag-icon-btn { grid-column: 1; grid-row: 1; }
+    .tag-edit-row .field-input { grid-column: 2; grid-row: 1; }
+    .tag-edit-row .tag-del-btn { grid-column: 3; grid-row: 1; min-height: 44px; white-space: nowrap; }
+    .tag-edit-row .tag-kind-select { grid-column: 2 / -1; grid-row: 2; }
+  }
 </style>
 </head>
 <body data-mobile-view="adventure">
@@ -1207,19 +1238,9 @@
       <p class="cw-quest" id="composerQuest"></p>
 
       <form id="journalForm" class="cw-body" autocomplete="off">
-        <div class="command-list" id="tagRow" role="radiogroup" aria-label="記録の種類">
-          <button type="button" class="tag-btn selected" data-tag="progress" role="radio" aria-checked="true">
-            <img data-sprite="icon_journal" alt="" class="pixel"><span>実装・作業</span><span class="tag-exp">+50</span>
-          </button>
-          <button type="button" class="tag-btn" data-tag="bug" role="radio" aria-checked="false">
-            <img data-sprite="icon_bug" alt="" class="pixel"><span>バグ退治</span><span class="tag-exp">+60</span>
-          </button>
-          <button type="button" class="tag-btn" data-tag="release" role="radio" aria-checked="false">
-            <img data-sprite="icon_key" alt="" class="pixel"><span>リリース</span><span class="tag-exp">+70</span>
-          </button>
-          <button type="button" class="tag-btn" data-tag="refresh" role="radio" aria-checked="false">
-            <img data-sprite="icon_coffee" alt="" class="pixel"><span>休憩・回復</span><span class="tag-exp">+40</span>
-          </button>
+        <div class="tag-col">
+          <div class="command-list" id="tagRow" role="radiogroup" aria-label="記録の種類"></div>
+          <button type="button" class="text-btn tag-edit-link" id="btnEditTags">種類を編集</button>
         </div>
 
         <div class="entry">
@@ -1303,6 +1324,7 @@
 <div class="menu-sheet" id="menuSheet" role="dialog" aria-label="メニュー">
   <div class="menu-grip" aria-hidden="true"></div>
   <button type="button" class="menu-item" data-proxy="btnOpenEval"><img data-sprite="icon_journal" alt="" class="pixel"><span>考課まとめ</span></button>
+  <button type="button" class="menu-item" data-proxy="btnEditTags"><img data-sprite="icon_bug" alt="" class="pixel"><span>記録の種類を編集</span></button>
   <button type="button" class="menu-item" data-proxy="btnOpenPartyEdit"><img data-sprite="icon_star" alt="" class="pixel"><span>キャラ設定</span></button>
   <button type="button" class="menu-item" data-proxy="btnOpenData"><img data-sprite="icon_chest" alt="" class="pixel"><span>保存・共有</span></button>
   <button type="button" class="menu-item" data-proxy="btnSoundToggle"><img data-sprite="icon_coffee" alt="" class="pixel"><span>効果音</span><span class="menu-item-state" id="menuSoundState">ON</span></button>
@@ -1442,6 +1464,22 @@
   </div>
 </div>
 
+<!-- Record Types Editor -->
+<div class="modal-backdrop" id="tagModal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle">
+  <div class="rpg-box modal-dialog" style="max-width:640px;">
+    <div class="panel-header">
+      <h2 class="panel-heading" id="tagModalTitle">記録の種類を編集</h2>
+      <button type="button" class="rpg-btn rpg-btn-sm" id="btnCloseTagModal">閉じる</button>
+    </div>
+    <p class="modal-note">日誌を書くときに選ぶ種類です（最大6つ）。アイコンはタップで切り替わります。分類によって、もらえるEXPと考課まとめでの載り方が決まります。</p>
+    <div id="tagEditRows"></div>
+    <button type="button" class="text-btn tag-add-btn" id="btnAddTag">＋ 種類を追加</button>
+    <div class="modal-actions">
+      <button type="button" class="rpg-btn rpg-btn-gold" id="btnSaveTags">保存</button>
+    </div>
+  </div>
+</div>
+
 <!-- Weekly Quest (Plan) Modal -->
 <div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
   <div class="rpg-box modal-dialog" style="max-width:560px;">
@@ -1468,7 +1506,7 @@
       <button type="button" class="rpg-btn rpg-btn-sm" id="btnCloseDataModal">閉じる</button>
     </div>
     <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">
-      記録はこのブラウザに自動保存されます。別の端末に移すときやバックアップには、JSONを書き出して読み込んでください。
+      書いた内容は、この端末のブラウザの中だけに保存されます。AIやサーバーなど外部には送信されません。ブラウザのデータを消すと記録も消えるので、ときどきJSONを書き出してバックアップしてください。別の端末に移すときも、書き出したJSONを読み込みます。
     </p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
       <button type="button" class="rpg-btn rpg-btn-sm" id="btnCopyJson">JSONをコピー</button>
@@ -1734,12 +1772,27 @@
   const STORAGE_KEY = 'quest_log_rpg_v3_solo';
   const LEGACY_STORAGE_KEY = 'quest_log_rpg_v2_calendar';
 
-  const TAG_META = {
-    progress: { label: '実装・作業', exp: 50, icon: 'icon_journal', hpHeal: 0 },
-    bug: { label: 'バグ退治', exp: 60, icon: 'icon_bug', hpHeal: 0 },
-    release: { label: 'リリース', exp: 70, icon: 'icon_key', hpHeal: 5 },
-    refresh: { label: '休憩・回復', exp: 40, icon: 'icon_coffee', hpHeal: 25 }
+  // Record types are editable. The kind decides EXP and where it goes in the evaluation summary.
+  const KIND_META = {
+    work: { label: '業務実績', exp: 50, hpHeal: 0 },
+    fix: { label: '課題解決・改善', exp: 60, hpHeal: 0 },
+    big: { label: '大きな成果', exp: 70, hpHeal: 5 },
+    care: { label: 'コンディション', exp: 40, hpHeal: 25 }
   };
+  const TAG_ICONS = ['icon_journal', 'icon_bug', 'icon_key', 'icon_coffee', 'icon_star', 'icon_chest', 'icon_thanks'];
+  const MAX_TAGS = 6;
+  function defaultTags() {
+    return [
+      { id: 'progress', label: '実装・作業', icon: 'icon_journal', kind: 'work' },
+      { id: 'bug', label: 'バグ退治', icon: 'icon_bug', kind: 'fix' },
+      { id: 'release', label: 'リリース', icon: 'icon_key', kind: 'big' },
+      { id: 'refresh', label: '休憩・回復', icon: 'icon_coffee', kind: 'care' }
+    ];
+  }
+  function getTag(id) {
+    return (state.tags || []).find((t) => t.id === id) || { id, label: 'その他', icon: 'icon_journal', kind: 'work' };
+  }
+  function getActiveTags() { return (state.tags || []).filter((t) => !t.archived); }
 
   function expNeededForLevel(lv) {
     return 80 + (lv - 1) * 35;
@@ -1779,6 +1832,7 @@
       monthProgress: {},
       defeatedBossDates: [],
       weekPlans: {},
+      tags: defaultTags(),
       members: [
         { id: 'hero', name: 'あなた', role: look.role, sprite: look.sprite, lv: 1, exp: 0, hp: 100, maxHp: 100, atk: 10, lastDate: '', streak: 0 }
       ],
@@ -1792,6 +1846,7 @@
     if (!s || !Array.isArray(s.members) || s.members.length === 0) return null;
     if (s.version === 3) {
       s.weekPlans = s.weekPlans || {};
+      if (!Array.isArray(s.tags) || s.tags.length === 0) s.tags = defaultTags();
       s.members = s.members.slice(0, 1);
       s.activeMemberId = s.members[0].id;
       return s;
@@ -2344,12 +2399,25 @@
 
   // --- UI Rendering ---
   function renderAll() {
+    renderTagRow();
     renderStageAndMonthBar();
     renderHud();
     renderWeekBar();
     renderDateInput();
     renderPartyList();
     renderFeed();
+  }
+
+  function renderTagRow() {
+    const tags = getActiveTags();
+    if (!tags.some((t) => t.id === state.selectedTag)) state.selectedTag = tags[0] ? tags[0].id : '';
+    document.getElementById('tagRow').innerHTML = tags.map((t) => {
+      const sel = t.id === state.selectedTag;
+      const k = KIND_META[t.kind] || KIND_META.work;
+      return `<button type="button" class="tag-btn ${sel ? 'selected' : ''}" data-tag="${t.id}" role="radio" aria-checked="${sel}">
+        <img src="${SPRITES[t.icon] || SPRITES.icon_journal}" alt="" class="pixel"><span>${escapeHtml(t.label)}</span><span class="tag-exp">+${k.exp}</span>
+      </button>`;
+    }).join('');
   }
 
   // 12 months in one row, grouped by 上期 / 下期
@@ -2514,7 +2582,7 @@
         return;
       }
       container.innerHTML = filteredLogs.map((log) => {
-        const tagInfo = TAG_META[log.tag] || TAG_META.progress;
+        const tagInfo = getTag(log.tag);
         const rank = log.rank && log.rank !== '通常' ? `<span class="log-rank">${escapeHtml(log.rank)}</span>` : '';
         return `
           <article class="log-item">
@@ -2613,7 +2681,8 @@
     }
 
     const member = state.members.find((m) => m.id === state.activeMemberId) || state.members[0];
-    const tagInfo = TAG_META[state.selectedTag] || TAG_META.progress;
+    const tagInfo = getTag(state.selectedTag);
+    const kindInfo = KIND_META[tagInfo.kind] || KIND_META.work;
     const prevIdx = getMemberTileIndexInActiveMonth(member);
 
     // Find closest workday node for the chosen calendar date
@@ -2645,12 +2714,12 @@
       }
     });
 
-    if (tagInfo.hpHeal > 0) {
-      member.hp = Math.min(member.maxHp, member.hp + tagInfo.hpHeal);
+    if (kindInfo.hpHeal > 0) {
+      member.hp = Math.min(member.maxHp, member.hp + kindInfo.hpHeal);
     }
 
     const pw = getWritingPower(cleanText);
-    const baseExp = tagInfo.exp + Math.min(20, member.streak * 2);
+    const baseExp = kindInfo.exp + Math.min(20, member.streak * 2);
     const expGain = Math.round(baseExp * pw.expMult);
     member.atk = (member.atk || 10) + pw.atkGain;
     const leveledUp = grantExp(member, expGain);
@@ -2999,12 +3068,13 @@
     lines.push(`活動サマリ：日誌 ${logs.length}件（記録した営業日 ${daysWritten}日・最長連続 ${getLongestStreak(logs)}日）／ 週次PDCA ${reviews.length}回（達成 ${count('done')}・ほぼ達成 ${count('most')}・未達 ${count('miss')}）`);
     lines.push('');
     lines.push('## 1. 主な業務実績・リリース成果');
-    const achievements = logs.filter((l) => l.tag === 'progress' || l.tag === 'release');
+    const kindOf = (l) => getTag(l.tag).kind;
+    const achievements = logs.filter((l) => kindOf(l) === 'work' || kindOf(l) === 'big');
     if (achievements.length === 0) lines.push(none);
-    achievements.forEach((l) => lines.push(`- ${formatShortDate(l.date)} ${l.text}（${TAG_META[l.tag]?.label || ''}）`));
+    achievements.forEach((l) => lines.push(`- ${formatShortDate(l.date)} ${l.text}（${getTag(l.tag).label}）`));
     lines.push('');
     lines.push('## 2. 課題解決・品質改善');
-    const bugFixes = logs.filter((l) => l.tag === 'bug');
+    const bugFixes = logs.filter((l) => kindOf(l) === 'fix');
     if (bugFixes.length === 0) lines.push(none);
     bugFixes.forEach((l) => lines.push(`- ${formatShortDate(l.date)} ${l.text}`));
     lines.push('');
@@ -3018,7 +3088,7 @@
     });
     lines.push('');
     lines.push('## 4. コンディション管理');
-    const refresh = logs.filter((l) => l.tag === 'refresh');
+    const refresh = logs.filter((l) => kindOf(l) === 'care');
     if (refresh.length === 0) lines.push(none);
     refresh.forEach((l) => lines.push(`- ${formatShortDate(l.date)} ${l.text}`));
 
@@ -3061,6 +3131,44 @@
     document.getElementById('partyEditModal').classList.remove('open');
     showToast(wasFirstRun ? `${m.name} の冒険が始まった！` : 'キャラ設定を保存しました', 'icon_star');
     if (wasFirstRun) setTimeout(() => openPlanModal(), 500);
+  }
+
+  // --- Record Types Editor ---
+  let tagDraft = [];
+  function openTagModal() {
+    tagDraft = getActiveTags().map((t) => Object.assign({}, t));
+    renderTagEditor();
+    document.getElementById('tagModal').classList.add('open');
+  }
+  function renderTagEditor() {
+    const kindOptions = (cur) => Object.keys(KIND_META).map((k) =>
+      `<option value="${k}" ${k === cur ? 'selected' : ''}>${KIND_META[k].label}（+${KIND_META[k].exp} EXP）</option>`).join('');
+    document.getElementById('tagEditRows').innerHTML = tagDraft.map((t, i) => `
+      <div class="tag-edit-row">
+        <button type="button" class="tag-icon-btn" data-cycle-icon="${i}" aria-label="アイコンを切り替える"><img src="${SPRITES[t.icon]}" alt="" class="pixel"></button>
+        <input type="text" class="field-input" data-tag-name="${i}" value="${escapeHtml(t.label)}" maxlength="10" placeholder="例：会議・調整" aria-label="種類の名前">
+        <select class="eval-select tag-kind-select" data-tag-kind="${i}" aria-label="分類">${kindOptions(t.kind)}</select>
+        <button type="button" class="tag-del-btn" data-del-tag="${i}" ${tagDraft.length <= 1 ? 'disabled' : ''}>削除</button>
+      </div>`).join('');
+    document.getElementById('btnAddTag').disabled = tagDraft.length >= MAX_TAGS;
+  }
+  function saveTags() {
+    const named = tagDraft.map((t) => Object.assign(t, { label: t.label.trim() }));
+    if (named.some((t) => !t.label)) {
+      showToast('名前が空の種類があります', 'icon_bug');
+      const empty = document.querySelector('#tagEditRows [data-tag-name]:placeholder-shown');
+      if (empty) empty.focus();
+      return;
+    }
+    // Removed types are kept (archived) so past logs still show their name
+    const keepIds = named.map((t) => t.id);
+    const archived = (state.tags || []).filter((t) => !keepIds.includes(t.id))
+      .map((t) => Object.assign({}, t, { archived: true }));
+    state.tags = named.map((t) => Object.assign({}, t, { archived: false })).concat(archived);
+    saveState();
+    renderAll();
+    document.getElementById('tagModal').classList.remove('open');
+    showToast('記録の種類を保存しました', 'icon_journal');
   }
 
   // --- Clipboard Helper ---
@@ -3230,6 +3338,42 @@
     });
     // Follow the look's default job name unless the player typed their own
     if (!roleInput.value.trim() || roleInput.value === prevRole) roleInput.value = btn.dataset.role;
+  });
+
+  // Record types editor
+  document.getElementById('btnEditTags').addEventListener('click', openTagModal);
+  document.getElementById('btnCloseTagModal').addEventListener('click', () => {
+    document.getElementById('tagModal').classList.remove('open');
+  });
+  document.getElementById('btnSaveTags').addEventListener('click', saveTags);
+  document.getElementById('btnAddTag').addEventListener('click', () => {
+    if (tagDraft.length >= MAX_TAGS) return;
+    const used = tagDraft.map((t) => t.icon);
+    tagDraft.push({ id: 'tag_' + Date.now(), label: '', icon: TAG_ICONS.find((i) => !used.includes(i)) || TAG_ICONS[0], kind: 'work' });
+    renderTagEditor();
+    const inputs = document.querySelectorAll('#tagEditRows [data-tag-name]');
+    inputs[inputs.length - 1].focus();
+  });
+  const tagRows = document.getElementById('tagEditRows');
+  tagRows.addEventListener('input', (e) => {
+    if (e.target.dataset.tagName !== undefined) tagDraft[Number(e.target.dataset.tagName)].label = e.target.value;
+  });
+  tagRows.addEventListener('change', (e) => {
+    if (e.target.dataset.tagKind !== undefined) tagDraft[Number(e.target.dataset.tagKind)].kind = e.target.value;
+  });
+  tagRows.addEventListener('click', (e) => {
+    const cyc = e.target.closest('[data-cycle-icon]');
+    if (cyc) {
+      const t = tagDraft[Number(cyc.dataset.cycleIcon)];
+      t.icon = TAG_ICONS[(TAG_ICONS.indexOf(t.icon) + 1) % TAG_ICONS.length];
+      cyc.querySelector('img').src = SPRITES[t.icon];
+      return;
+    }
+    const del = e.target.closest('[data-del-tag]');
+    if (del && tagDraft.length > 1) {
+      tagDraft.splice(Number(del.dataset.delTag), 1);
+      renderTagEditor();
+    }
   });
 
   // Plan (今週のクエスト)
@@ -3404,7 +3548,7 @@
   mqMobile.addEventListener('change', () => { closeComposer(); closeMenu(); });
 
   // Backdrop click to close modals
-  ['bossModal', 'evalModal', 'partyEditModal', 'dataModal', 'planModal'].forEach((id) => {
+  ['bossModal', 'evalModal', 'partyEditModal', 'dataModal', 'planModal', 'tagModal'].forEach((id) => {
     const el = document.getElementById(id);
     el.addEventListener('click', (e) => {
       if (e.target === el) el.classList.remove('open');
