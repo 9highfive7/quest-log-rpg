@@ -419,7 +419,7 @@
   .review-card-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-pixel); font-size: 14px; }
   .review-card-title img { width: 30px; height: auto; }
   .review-kpt { display: grid; gap: 4px; font-size: 13px; line-height: 1.6; }
-  .review-kpt-row { display: grid; grid-template-columns: 4.5em 1fr; gap: 6px; }
+  .review-kpt-row { display: grid; grid-template-columns: 6em 1fr; gap: 6px; }
   .review-kpt-row strong { font-family: var(--font-pixel); font-weight: 400; color: var(--mist); }
 
 
@@ -1049,6 +1049,96 @@
     .power-fill, .command-window, .menu-sheet, .sheet-scrim { transition: none !important; }
   }
 
+  /* ---------- weekly quest (Plan) ---------- */
+  .week-quest {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px;
+    padding: 0 2px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .week-quest .quest-label { grid-column: 1 / -1; }
+  .quest-label { font-family: var(--font-pixel); font-size: 12px; color: var(--torch); white-space: nowrap; }
+  .quest-text { min-width: 0; font-size: 15px; line-height: 1.5; }
+  .quest-empty { color: var(--mist); font-size: 13px; }
+  .cw-quest { margin: -4px 0 12px; font-size: 13px; color: var(--mist); line-height: 1.5; }
+  .cw-quest .quest-label { margin-right: 6px; }
+  .cw-quest .text-btn { min-height: 28px; padding: 2px 6px; color: var(--sky); }
+
+  /* ---------- hero status ---------- */
+  .hero-card {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center;
+    padding: 12px; background: var(--stone); border-radius: 4px;
+  }
+  .hero-sprite { height: 72px; width: auto; justify-self: center; }
+  .hero-name-row { display: flex; align-items: baseline; gap: 10px; }
+  .hero-name { font-family: var(--font-pixel); font-size: 18px; }
+  .hero-lv { margin-left: auto; font-family: var(--font-pixel); color: var(--torch); }
+  .hero-role { font-size: 12px; color: var(--mist); margin-bottom: 6px; }
+  .hero-bar {
+    display: grid; grid-template-columns: 2.6em minmax(0, 1fr) auto; align-items: center; gap: 6px;
+    font-family: var(--font-pixel); font-size: 11px; color: var(--mist); margin-top: 4px;
+  }
+  .hero-bar .pixel-bar { height: 6px; border: 0; }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; }
+  .hero-stats div { background: var(--stone); border-radius: 3px; padding: 6px 4px; text-align: center; }
+  .hero-stats dt { font-size: 11px; color: var(--mist); }
+  .hero-stats dd { margin: 0; font-family: var(--font-pixel); font-size: 16px; }
+
+  /* single user: logs need no avatar */
+  .log-item { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .log-meta { align-items: center; }
+  .log-date { font-family: var(--font-pixel); font-size: 13px; color: var(--parchment); }
+
+  /* ---------- PDCA in the boss battle ---------- */
+  .pdca-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .pdca-step {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6px 2px; border-radius: 3px;
+    background: #141f36; border: 1px solid #3c4f73; color: var(--mist);
+    font-size: 11px; line-height: 1.3;
+  }
+  .pdca-step b { font-family: var(--font-pixel); font-weight: 400; font-size: 18px; line-height: 1.1; }
+  .pdca-step small { font-size: 10px; min-height: 1.3em; }
+  .pdca-step.done { border-color: var(--moss); color: #b7f5ce; background: #153624; }
+  .pdca-step.current { border-color: var(--torch); color: var(--torch); background: #243457; }
+  .pdca-plan { background: rgba(242, 183, 5, .08); border-left: 3px solid var(--torch); padding: 8px 12px; margin-bottom: 10px; }
+  .pdca-plan p { margin: 2px 0 0; font-size: 14px; line-height: 1.6; }
+  .achieve-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .achieve-row[hidden] { display: none; }
+  .achieve-btn {
+    min-height: 44px; background: var(--stone); border: 2px solid #3c4f73; border-radius: 3px;
+    font-family: var(--font-pixel); font-size: 15px; color: var(--parchment); cursor: pointer;
+  }
+  .achieve-btn:hover { border-color: var(--mist); }
+  .achieve-btn.selected[data-achieve="done"] { border-color: var(--torch); background: #3a3010; color: var(--torch); }
+  .achieve-btn.selected[data-achieve="most"] { border-color: var(--sky); background: #12333b; color: var(--sky); }
+  .achieve-btn.selected[data-achieve="miss"] { border-color: var(--parchment); background: var(--stone-2); }
+  .boss-locked { background: var(--well); border: 1px dashed var(--line); padding: 14px; text-align: center; color: var(--mist); margin: 0 0 12px; }
+  .review-achieve { font-family: var(--font-pixel); font-size: 12px; padding: 1px 8px; border-radius: 3px; background: var(--stone-2); color: var(--parchment); font-weight: 400; }
+  .review-achieve.done { color: var(--torch); }
+  .review-achieve.most { color: var(--sky); }
+
+  /* ---------- character setup / quest dialogs ---------- */
+  .modal-note { font-size: 13px; color: var(--mist); margin: 0 0 12px; line-height: 1.6; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .look-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .look-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 8px 2px; background: var(--well); border: 2px solid #3c4f73; border-radius: 3px;
+    cursor: pointer; color: var(--mist); font-size: 11px; line-height: 1.3;
+  }
+  .look-btn img { height: 48px; width: auto; }
+  .look-btn.selected { border-color: var(--torch); color: var(--parchment); background: var(--stone-2); }
+  #partyEditRows .field-input { margin-bottom: 12px; }
+  .plan-week { font-family: var(--font-pixel); color: var(--torch); margin: 0 0 4px; }
+  .plan-from-act { font-size: 12px; color: var(--sky); margin: 0 0 8px; }
+
+  @media (max-width: 900px) {
+    .cw-quest { order: 1; margin: 0 0 12px; }
+    .week-quest .btn { min-height: 44px; }
+    .hero-stats dd { font-size: 15px; }
+    .modal-actions .rpg-btn { flex: 1; min-height: 48px; }
+  }
 </style>
 </head>
 <body data-mobile-view="adventure">
@@ -1083,6 +1173,7 @@
     </section>
 
     <section class="week-bar" id="bossBanner" aria-label="今週の道のり">
+      <div class="week-quest" id="weekQuest"></div>
       <div class="week-track" id="weekTrack"></div>
       <div class="boss-next">
         <img src="" alt="" class="pixel boss-next-img" id="bossBannerImg">
@@ -1113,7 +1204,7 @@
         </div>
       </div>
 
-      <div class="member-picker" id="memberPicker" role="radiogroup" aria-label="記録するメンバー"></div>
+      <p class="cw-quest" id="composerQuest"></p>
 
       <form id="journalForm" class="cw-body" autocomplete="off">
         <div class="command-list" id="tagRow" role="radiogroup" aria-label="記録の種類">
@@ -1174,10 +1265,10 @@
   <aside class="col-side">
     <section class="party-section" id="partyPanel" aria-labelledby="partyTitle">
       <div class="section-head">
-        <h2 class="section-title" id="partyTitle">パーティ <span class="section-meta" id="partyTotalLv">合計 Lv.13</span></h2>
-        <button type="button" class="text-btn" id="btnOpenPartyEdit">編成を変更</button>
+        <h2 class="section-title" id="partyTitle">ステータス</h2>
+        <button type="button" class="text-btn" id="btnOpenPartyEdit">キャラ設定</button>
       </div>
-      <div class="party-list" id="partyList"></div>
+      <div id="partyList"></div>
     </section>
 
     <section class="feed-section" id="feedPanel">
@@ -1195,7 +1286,7 @@
     <img data-sprite="icon_key" alt="" class="pixel"><span>冒険</span>
   </button>
   <button type="button" class="mobile-nav-btn" data-mobile-target="party">
-    <img data-sprite="icon_star" alt="" class="pixel"><span>パーティ</span>
+    <img data-sprite="icon_star" alt="" class="pixel"><span>ステータス</span>
   </button>
   <button type="button" class="nav-write" id="btnOpenComposer">
     <img data-sprite="icon_journal" alt="" class="pixel"><span>書く</span>
@@ -1212,7 +1303,7 @@
 <div class="menu-sheet" id="menuSheet" role="dialog" aria-label="メニュー">
   <div class="menu-grip" aria-hidden="true"></div>
   <button type="button" class="menu-item" data-proxy="btnOpenEval"><img data-sprite="icon_journal" alt="" class="pixel"><span>考課まとめ</span></button>
-  <button type="button" class="menu-item" data-proxy="btnOpenPartyEdit"><img data-sprite="icon_star" alt="" class="pixel"><span>編成を変更</span></button>
+  <button type="button" class="menu-item" data-proxy="btnOpenPartyEdit"><img data-sprite="icon_star" alt="" class="pixel"><span>キャラ設定</span></button>
   <button type="button" class="menu-item" data-proxy="btnOpenData"><img data-sprite="icon_chest" alt="" class="pixel"><span>保存・共有</span></button>
   <button type="button" class="menu-item" data-proxy="btnSoundToggle"><img data-sprite="icon_coffee" alt="" class="pixel"><span>効果音</span><span class="menu-item-state" id="menuSoundState">ON</span></button>
 </div>
@@ -1258,16 +1349,25 @@
 
     <!-- Past 5 Days Summary -->
     <div class="week-recap-box">
-      <h4 class="week-recap-title" id="weekRecapTitle">今週（5営業日）のパーティ冒険記録</h4>
+      <h4 class="week-recap-title" id="weekRecapTitle">今週の日誌</h4>
       <ul class="week-recap-list" id="weekRecapList"></ul>
     </div>
 
-    <!-- 3-Turn Weekly Review Controls -->
+    <p class="boss-locked" id="bossLockedNote" hidden></p>
+
+    <!-- Weekly PDCA: Check and Act -->
     <div class="battle-turn-box" id="battleTurnBox">
-      <div class="turn-steps">
-        <div class="turn-step current" id="step0">1. 今週の成果 (Keep)</div>
-        <div class="turn-step" id="step1">2. 課題・詰まり (Problem)</div>
-        <div class="turn-step" id="step2">3. 来週の一手 (Try)</div>
+      <div class="pdca-steps" aria-label="今週のPDCA">
+        <div class="pdca-step" id="pdcaP"><b>P</b><span>クエスト</span><small></small></div>
+        <div class="pdca-step" id="pdcaD"><b>D</b><span>日誌</span><small></small></div>
+        <div class="pdca-step current" id="step0"><b>C</b><span>ふり返り</span><small></small></div>
+        <div class="pdca-step" id="step1"><b>A</b><span>次の一手</span><small></small></div>
+      </div>
+      <div class="pdca-plan" id="battlePlanBox"></div>
+      <div class="achieve-row" id="achieveRow" role="radiogroup" aria-label="クエストの達成度">
+        <button type="button" class="achieve-btn" data-achieve="done" role="radio" aria-checked="false">達成</button>
+        <button type="button" class="achieve-btn" data-achieve="most" role="radio" aria-checked="false">ほぼ達成</button>
+        <button type="button" class="achieve-btn" data-achieve="miss" role="radio" aria-checked="false">未達</button>
       </div>
       <label class="field-label" id="battlePromptLabel" for="battleInput">
         攻撃コマンド：今週チームでうまくいったこと・達成した成果を書こう！
@@ -1282,9 +1382,9 @@
     <!-- Victory Panel -->
     <div class="battle-turn-box victory-box" id="battleVictoryBox" style="display:none;">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABPCAMAAABCpBKrAAAB/lBMVEUA/wMBBDf9iSYRSoMSRnwAB0HLUiUTABMAFUvFTSLRUxzITR0sBQv9hRwVO3DolE5XIxD77MkAExsJJVlLFw34kS4KKGPPhlaOSjGsaUb+6bb3lBatZTi4TSj88dJxOjLmahqSUi57RC5nKRGuWUbzeRmwWDXbYhjYk1Preik4Eg4iRHhtKSSHPTSZU0W0qxXTpBhRKCPHdkfpjUhQRVFzOxzQZSrdk2T6uHMuGShFGiNpR0ibZ024ckTUdzb5yIr/1Zc0JjJDDhD6yUT/5Xn6+egAFi0RUIknOlNlY2q4mArhmGTvpFEDHGAkCyEkP2gkSoBNPDu0RBSzh2u5shTUdxbRiWHRnC30qWjm2tMnKEYpQ1x4PUOBRUSeYDetWx+4cD6kdGDAXkXfoFnb19b5oB7gto7/wnz/3qf/4J7/8L4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIbEdCAAAAgHRSTlMA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAACVDO1UAAAfFSURBVHjavZgJe9M4EIaRYvm209A4cdPmoGnTu4W2lB7QFhYWWI49YA/2vq///wN2ZiTZsmPT8LC7QxoSJ37zaTSjGenatf/HHKZttu8vLmav9v5XqBDMtKuRaPJ19FEtlFjOrNCbZPI1/7LqGwAR4lmScM6jKDT0CjGDG5JWL1qsgDpgTYAmzfNz553ccO1akrRayZcVOr8HjTzZGIXkBAuMlazety2wwWBx8fOyzgmPeLPZ3X8pwAiKdDED9PVer9dq9Xp7eyWdY3Sl8mWjaDMoXuTTPhXMGePg+RTUgscM0Nc3WyWdMNowQVuCG+Zx3EWh0uCVDgfTJxpSjlPBwrCJdlcgtGFlXPyf/skrQluF6uhmESlCvg6T9wQi0jL0qT/pgYL8KncUlcJFgvbuw8C2tD5Dp0V/T74xoU5mQkH3yhF6AlF2TDOvRxbnvlS/0EysDCkYph2FdVI9dfCzm63en8ddB5nKtowJktSLY0uphxtCChWI6uY6qi1Dcf3gzVZvdRleuZnfXOUtNXawRwMri1mJ5AlGQeAHdlmrhPb+igjaKEO3JPFJHA9asbX1Mel0tE6Q6Pi+Xw0FA6WxZZVik+YZ1DR5i8z3SWdE7uSM2T6ZjV8q5nyIDkr2z2hyZBLpQYNiFxzsvuq++bV32XqzsACRQv6MeLcbhra/Ara7G4amUvjd9toafOkZ3BubMhvGxGPQs6aaZ55wpTOQA4fPbPz/ugn1EXpHsFxpbg1JRbkZlOM63jxwnCCYTChepqFz9Lt34CMYp5nqMqO0my2+KqEDsAT9GeCs48dvg7rCdQEWg8mBW/lCBfhXXUSe3B8MWgPpz356BXRdzMPHcRadhaUvcwpjFAQDmndbVge8GpSh4xxqaegnjSojaA/XeITaK0LISKmAquEz15geQR7Gm4rLKsVoJKFM5FfrlBpQjE404X6Cb7e29PhjGfiXl4x5GiqVepVKuxJamByMT0YPrYiyHrCACfKiUwEdywRZPptH65DhK1QM7+VVemZsOcUvp8tz4+FQQuO409nerpl9Ht2TzUhWKqyKaqpzyfP0NzodoSKhCsrPQzQcrkOvPs7SVA5cTEOt2HrhYsTWKVUp3YZ770W4DDlCzn8eFDnUtvMOxpbrlChAN2+kaXrjB4Vus68Pfz+GlXBjOBzCEov+1RNYhs7P3zo9PUXmzk5Jqazkqj5AM/G09egRQvGdo1d/coMoQcENARjpFEWoE25uttvtLtoXX5wAdNBb/6XbXV/nqw7DlVKvBUIYUBHHYYjQ3V25nhaXPhmnWX/wdPA8gUyEfGxGDjsfqaZSNB4XlII2lCnr01RG3br4g4KPbOiwswvOv/rq2Z3j4w0AHh2lN6TNdwyovw3mw9CHw/H29jjol6CHrZ7yJ49W/ZAt89FotPbZZ3zV9x24XX/omCFFrvQDrFnw2puCfnp5EfH9/Xs4M9jwDvnkxmSys8MjuEXk0Aebm5tFaD9N+5sPgiBNp6BzkMzY7S3L2QeobCebyZoBVQVUQfvSm1hIqOp7/YrgR+jLNhpjt1Xj2+QIPWlL49yEotIHbYjkoW/jPZ5XA9VpX4TqpaAIRaWMoVNtu7bwLTAhl1CCjuccdh8ur/mOmCNj7C7YAtjGBkK/W14+e9AOIOnTb2HdrYFSHbWsjotQnOkuXMVMoV0VzzdARzZC0TyYdPRrbeFbgFrqwoqJUm/ztXNHEDRw2AENeAlFLi2Bl05OUfdOmu4EAbj6NI4J6lVk1AJ4jkq0i1FwdKSUApTzoje1SggpW6+ponaiUOi8hH5+NL51EEnoLmWThrbnboHR0G1cmVy3pu63JZRWzA44Pc10IRTXZuijdLCi0SINA4ZZ13WhyqeRhGLhj+P7MNsbo9Hq6io1jgJr1hyGKlzn0cUlQvseRKeIY10XPLt6+FmHB80Y2x+hYe5T0YjzGjV4RHHqmVs4eN+vgxp9gxM69MBOGsMfXYP+hqLT1DVKq8DPvUkN1GxG8qIq6xACMMjNwqfbBPxqzfBVRqmmH0ZM3R+u+fTcKEJtT28xsFGsDX6V5YXuyVIPOc4KKNVTq8FqM6qRTRPRddE3vZJBhYbq5yugulTFRl+l7PG0Uv3s1eV+rLwpnelmZu5ITaX4GUZqp/MWaCfr9xv56YnZo1pFqI7UF+708MWnf/cg+u78dJgdx1iNvFPV+/tGse3xMNPwhwQgV1ZKUCEOB1hND5bOzG2jZUasyM5+zLqfQ/v2lNK5589lOwEV9cd7sH2nPZ7Rk2Ocxh8Ks5WENBUyzBhLU8+r6VB05VcnZ8J6XN5ClKAsS1EvkB6+XtjtSxvrHTyZo5yp9qqN4vAxTaHdFQsrP6/4nuNU7KKlYW2KuC7voZkEWUSYUJdm3Zb+ZBXHCHQUSf3z0kjt5bvS6LgI+Mgth9QuzDp136zyNDK3hVGxKuk6WkpTW9VT+6oDRtnYKw93FfSAPAz7fHJHHqeTlcnEq/BmJVSvo92CXijOuJ9icneEPvU831azfvVB6HUF1adOGkuCoQl4+DChkIKR26Ez49m1UzobOyi6GKC/yWqq6v6sB+IFuFacqBr9wQdy+FWnUTNDpY8FS1Tdl1Dbe2eVpsmcx5ZCa8Zd6XshCVo8+meHh+8NrcyQfwP4n0Fnt38A5aergyedArMAAAAASUVORK5CYII=" alt="宝箱" class="pixel victory-chest">
-      <h3 class="pixel-title" style="color:var(--accent-gold);font-size:20px;margin:0 0 6px;">BOSS DEFEATED!! 週次レビュー完了！</h3>
+      <h3 class="pixel-title" style="color:var(--accent-gold);font-size:20px;margin:0 0 6px;">BOSS DEFEATED!! 今週のPDCA完了</h3>
       <p style="margin:0 0 12px;font-size:13px;color:var(--text-sub);" id="victoryBonusText">
-        パーティ全員がボーナス経験値 <strong style="color:var(--accent-gold);">+100 EXP</strong> を獲得！この討伐記録は「考課まとめ」に自動反映されます。
+        ボーナス +100 EXP を獲得。この記録は「考課まとめ」に反映されます。
       </p>
       <button type="button" class="rpg-btn rpg-btn-green" id="btnFinishVictory">報酬を受け取ってマップへ戻る</button>
     </div>
@@ -1303,7 +1403,7 @@
     </div>
 
     <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">
-      日々の1行日誌と週次ボス討伐（KPT）を期別・メンバー別に集計し、そのまま人事考課の自己評価シートに貼れる下書きを自動生成します。
+      毎日の日誌と週次PDCA（ボス戦）を期ごとに集計し、人事考課の自己評価シートに貼れる下書きを作ります。
     </p>
 
     <div class="eval-filter-bar">
@@ -1313,8 +1413,6 @@
         <option value="h2" selected>STAGE 2：下期（2026年10月〜2027年3月）</option>
         <option value="all">通期（上期＋下期すべて）</option>
       </select>
-      <label class="pixel-title" style="font-size:12px;">対象:</label>
-      <select id="evalMemberSelect" class="eval-select"></select>
     </div>
 
     <div class="eval-stats-grid" id="evalStatsGrid"></div>
@@ -1329,17 +1427,35 @@
   </div>
 </div>
 
-<!-- Party Customize Modal -->
+<!-- Character Setup Modal -->
 <div class="modal-backdrop" id="partyEditModal" role="dialog" aria-modal="true" aria-labelledby="partyEditTitle">
   <div class="rpg-box modal-dialog" style="max-width:540px;">
     <div class="panel-header">
-      <h2 class="panel-heading" id="partyEditTitle">パーティ編成・名前変更</h2>
+      <h2 class="panel-heading" id="partyEditTitle">キャラ設定</h2>
       <button type="button" class="rpg-btn rpg-btn-sm" id="btnClosePartyEdit">閉じる</button>
     </div>
-    <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">チームメンバーの名前とジョブ（役割）を自由に編集できます。</p>
+    <p class="modal-note" id="partyEditNote">名前・見た目・ジョブ名を変更できます。</p>
     <div id="partyEditRows"></div>
-    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-      <button type="button" class="rpg-btn rpg-btn-gold" id="btnSavePartyEdit">編成を保存</button>
+    <div class="modal-actions">
+      <button type="button" class="rpg-btn rpg-btn-gold" id="btnSavePartyEdit">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- Weekly Quest (Plan) Modal -->
+<div class="modal-backdrop" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+  <div class="rpg-box modal-dialog" style="max-width:560px;">
+    <div class="panel-header">
+      <h2 class="panel-heading" id="planModalTitle">今週のクエスト</h2>
+      <button type="button" class="rpg-btn rpg-btn-sm" id="btnClosePlanModal">閉じる</button>
+    </div>
+    <p class="plan-week" id="planWeekLabel"></p>
+    <p class="modal-note">今週やりとげたいことを1つ決めよう。金曜のボス戦で、このクエストに対してふり返ります。</p>
+    <p class="plan-from-act" id="planFromAct" hidden>先週のボス戦で決めた「次の一手」を下書きに入れています。</p>
+    <label class="field-label" for="planInput">クエスト（今週の目標）</label>
+    <textarea id="planInput" class="battle-textarea" maxlength="200" placeholder="例：決済APIの結合テストを金曜までに全件パスさせる"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="rpg-btn rpg-btn-gold" id="btnSavePlan">クエストを受ける</button>
     </div>
   </div>
 </div>
@@ -1348,19 +1464,19 @@
 <div class="modal-backdrop" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
   <div class="rpg-box modal-dialog" style="max-width:540px;">
     <div class="panel-header">
-      <h2 class="panel-heading" id="dataModalTitle">冒険データの保存・チーム共有</h2>
+      <h2 class="panel-heading" id="dataModalTitle">データの保存・バックアップ</h2>
       <button type="button" class="rpg-btn rpg-btn-sm" id="btnCloseDataModal">閉じる</button>
     </div>
     <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">
-      進行状況はブラウザに自動保存されます。JSONデータをコピーしてチームメンバーに共有・読み込みすることもできます。
+      記録はこのブラウザに自動保存されます。別の端末に移すときやバックアップには、JSONを書き出して読み込んでください。
     </p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
       <button type="button" class="rpg-btn rpg-btn-sm" id="btnCopyJson">JSONをコピー</button>
       <button type="button" class="rpg-btn rpg-btn-sm" id="btnDownloadJson">JSONファイル出力</button>
-      <button type="button" class="rpg-btn rpg-btn-sm rpg-btn-red" id="btnResetDemo">初期デモ状態に戻す</button>
+      <button type="button" class="rpg-btn rpg-btn-sm rpg-btn-red" id="btnResetDemo">すべて消去して最初から</button>
     </div>
     <div class="field-group">
-      <label class="field-label" for="importJsonArea">チームデータの読み込み（JSONを貼り付け）</label>
+      <label class="field-label" for="importJsonArea">バックアップの読み込み（JSONを貼り付け）</label>
       <textarea id="importJsonArea" class="battle-textarea" placeholder='{"activeStage": "h2", ...}'></textarea>
       <button type="button" class="rpg-btn rpg-btn-green rpg-btn-sm" id="btnImportJson">このデータを読み込む</button>
     </div>
@@ -1501,14 +1617,19 @@
     const days = [];
     const lastDay = new Date(year, month, 0).getDate();
     let workIdx = 0;
+    let weekCounter = 1;
     for (let d = 1; d <= lastDay; d++) {
       const dt = new Date(year, month - 1, d);
       const dow = dt.getDay();
       if (dow === 0 || dow === 6) continue; // Business days (Mon-Fri)
       workIdx += 1;
       const iso = toIsoDate(year, month, d);
-      const isBoss = workIdx % 5 === 0;
-      const weekNum = Math.ceil(workIdx / 5);
+      // Weeks follow the real calendar (Mon-Fri); the boss waits on Friday
+      const monday = new Date(year, month - 1, d - (dow - 1));
+      const weekStart = toIsoDate(monday.getFullYear(), monday.getMonth() + 1, monday.getDate());
+      const isBoss = dow === 5;
+      if (dow === 1 && workIdx > 1) weekCounter += 1;
+      const weekNum = weekCounter;
       // Offset boss rotation by month so different months start with different bosses too!
       const bossObj = isBoss ? getBossByWeekIndex(weekNum + (month % 4)) : null;
       days.push({
@@ -1520,6 +1641,8 @@
         isBoss,
         isChest: workIdx === 3 || workIdx === 8 || workIdx === 13 || workIdx === 18,
         weekNum,
+        weekStart,
+        dow,
         boss: bossObj
       });
     }
@@ -1608,7 +1731,8 @@
   }
 
   // --- Constants & State ---
-  const STORAGE_KEY = 'quest_log_rpg_v2_calendar';
+  const STORAGE_KEY = 'quest_log_rpg_v3_solo';
+  const LEGACY_STORAGE_KEY = 'quest_log_rpg_v2_calendar';
 
   const TAG_META = {
     progress: { label: '実装・作業', exp: 50, icon: 'icon_journal', hpHeal: 0 },
@@ -1621,130 +1745,87 @@
     return 80 + (lv - 1) * 35;
   }
 
-  // Default demo state: Stage 2 (下期) in Nov 2026 at 11/5(木) (4th workday -> next is 11/6(金) Boss!),
-  // plus Stage 1 (上期) sample records so 人事考課まとめ works immediately for both 上期 & 下期!
-  function createDefaultState() {
+  // Solo hero. The four job sprites are looks the player can pick from.
+  const HERO_LOOKS = [
+    { sprite: 'char_mage', role: 'コード魔導士' },
+    { sprite: 'char_knight', role: 'インフラ騎士' },
+    { sprite: 'char_cleric', role: 'サポート賢者' },
+    { sprite: 'char_bard', role: 'PM吟遊詩人' }
+  ];
+  // Records that only existed in the old team demo
+  const DEMO_LOG_IDS = ['l_h2_4', 'l_h2_3', 'l_h2_2', 'l_h2_1', 'l_h1_2', 'l_h1_1'];
+  const DEMO_REVIEW_IDS = ['rev_h1_1'];
+  let isFirstRun = false;
+
+  function getStartMonth() {
+    const t = getTodayIso().split('-').map(Number);
+    const all = STAGES.h1.months.concat(STAGES.h2.months);
+    const hit = all.find((m) => m.year === t[0] && m.month === t[1]);
+    if (hit) return hit;
+    return (t[0] * 100 + t[1]) < 202604 ? all[0] : all[all.length - 1];
+  }
+
+  function createFreshState() {
+    const sm = getStartMonth();
+    const look = HERO_LOOKS[0];
     return {
-      activeStage: 'h2',
-      activeYear: 2026,
-      activeMonth: 11,
-      activeMemberId: 'm1',
+      version: 3,
+      activeStage: (sm.month >= 4 && sm.month <= 9) ? 'h1' : 'h2',
+      activeYear: sm.year,
+      activeMonth: sm.month,
+      activeMemberId: 'hero',
       selectedTag: 'progress',
       activeFeedTab: 'logs',
-      // Tracks reached workday index per monthKey ("2026-11": 4)
-      monthProgress: {
-        '2026-09': 5,
-        '2026-10': 10,
-        '2026-11': 4
-      },
-      // Defeated boss dates (ISO strings like "2026-09-07")
-      defeatedBossDates: ['2026-09-07', '2026-10-07'],
+      monthProgress: {},
+      defeatedBossDates: [],
+      weekPlans: {},
       members: [
-        { id: 'm1', name: 'ユイ', role: 'コード魔導士', sprite: 'char_mage', lv: 4, exp: 130, hp: 94, maxHp: 110, atk: 16, lastDate: '2026-11-05', streak: 4 },
-        { id: 'm2', name: 'ケンジ', role: 'インフラ騎士', sprite: 'char_knight', lv: 3, exp: 110, hp: 96, maxHp: 100, atk: 14, lastDate: '2026-11-05', streak: 3 },
-        { id: 'm3', name: 'サクラ', role: 'サポート賢者', sprite: 'char_cleric', lv: 3, exp: 85, hp: 90, maxHp: 100, atk: 13, lastDate: '2026-11-04', streak: 3 },
-        { id: 'm4', name: 'ハルト', role: 'PM吟遊詩人', sprite: 'char_bard', lv: 3, exp: 105, hp: 92, maxHp: 100, atk: 14, lastDate: '2026-11-05', streak: 4 }
+        { id: 'hero', name: 'あなた', role: look.role, sprite: look.sprite, lv: 1, exp: 0, hp: 100, maxHp: 100, atk: 10, lastDate: '', streak: 0 }
       ],
-      logs: [
-        {
-          id: 'l_h2_4',
-          memberId: 'm4',
-          date: '2026-11-05',
-          stage: 'h2',
-          tag: 'progress',
-          text: '下期リリース計画の優先順位を関係部署と合意し、マイルストーンを確定した',
-          exp: 50,
-          kudos: 3,
-          time: '11/5(木)'
-        },
-        {
-          id: 'l_h2_3',
-          memberId: 'm2',
-          date: '2026-11-04',
-          stage: 'h2',
-          tag: 'bug',
-          text: 'ステージング環境のキャッシュ遅延を調査し、Redis設定を最適化して応答速度を35%改善',
-          exp: 60,
-          kudos: 4,
-          time: '11/4(水)'
-        },
-        {
-          id: 'l_h2_2',
-          memberId: 'm1',
-          date: '2026-11-03',
-          stage: 'h2',
-          tag: 'progress',
-          text: 'スマホ対応ナビゲーションとカレンダー連動マップのUIコンポーネントを実装',
-          exp: 50,
-          kudos: 2,
-          time: '11/3(火)'
-        },
-        {
-          id: 'l_h2_1',
-          memberId: 'm3',
-          date: '2026-11-02',
-          stage: 'h2',
-          tag: 'refresh',
-          text: '顧客FAQを5件刷新し、問い合わせ一次解決率を向上。チームで振り返りコーヒー会も実施',
-          exp: 40,
-          kudos: 4,
-          time: '11/2(月)'
-        },
-        {
-          id: 'l_h1_2',
-          memberId: 'm1',
-          date: '2026-09-07',
-          stage: 'h1',
-          tag: 'release',
-          text: '上期大型案件の認証基盤リプレイスを無停止で本番リリース完了！',
-          exp: 70,
-          kudos: 6,
-          time: '9/7(月)'
-        },
-        {
-          id: 'l_h1_1',
-          memberId: 'm2',
-          date: '2026-09-04',
-          stage: 'h1',
-          tag: 'bug',
-          text: '上期負荷試験で見つかったDBロック競合を解消し、ピーク耐性を2倍に引き上げた',
-          exp: 60,
-          kudos: 5,
-          time: '9/4(金)'
-        }
-      ],
-      reviews: [
-        {
-          id: 'rev_h1_1',
-          stage: 'h1',
-          bossDate: '2026-09-07',
-          bossId: 'golem',
-          bossName: 'デッドライン・ゴーレム',
-          bossSprite: 'boss_golem',
-          keep: '上期最大のヤマ場だった認証基盤リリースを、毎日の1行日誌で早期リスク共有し無停止で完遂できた。',
-          problem: 'リリース直前のテスト手順書更新が属人化し、レビューがギリギリになった。',
-          tryAction: '下期はテスト手順のテンプレート化とペアレビューを定例化して属人化を防ぐ。',
-          date: '2026/9/7'
-        }
-      ]
+      logs: [],
+      reviews: []
     };
+  }
+
+  // v2 (team demo) → v3 (solo). If only demo records exist, start fresh.
+  function migrateState(s) {
+    if (!s || !Array.isArray(s.members) || s.members.length === 0) return null;
+    if (s.version === 3) {
+      s.weekPlans = s.weekPlans || {};
+      s.members = s.members.slice(0, 1);
+      s.activeMemberId = s.members[0].id;
+      return s;
+    }
+    const hero = s.members.find((m) => m.id === s.activeMemberId) || s.members[0];
+    const logs = (s.logs || []).filter((l) => !DEMO_LOG_IDS.includes(l.id));
+    const reviews = (s.reviews || []).filter((r) => !DEMO_REVIEW_IDS.includes(r.id));
+    if (logs.length === 0 && reviews.length === 0) return null;
+    logs.forEach((l) => { l.memberId = hero.id; delete l.kudos; });
+    if (typeof hero.atk !== 'number') hero.atk = 10 + (hero.lv - 1) * 2;
+    return Object.assign(createFreshState(), s, {
+      version: 3,
+      members: [hero],
+      activeMemberId: hero.id,
+      logs,
+      reviews,
+      defeatedBossDates: (s.defeatedBossDates || []).filter((d) => reviews.some((r) => r.bossDate === d)),
+      weekPlans: s.weekPlans || {}
+    });
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDefaultState();
-      const parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.members) || parsed.members.length === 0) {
-        return createDefaultState();
+      for (const key of [STORAGE_KEY, LEGACY_STORAGE_KEY]) {
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        const migrated = migrateState(JSON.parse(raw));
+        if (migrated) return migrated;
       }
-      parsed.members.forEach((m) => {
-        if (typeof m.atk !== 'number') m.atk = 10 + (m.lv - 1) * 2;
-      });
-      return parsed;
     } catch (e) {
-      return createDefaultState();
+      // fall through to a fresh start
     }
+    isFirstRun = true;
+    return createFreshState();
   }
 
   function saveState() {
@@ -1819,6 +1900,94 @@
       return currentWorkdays[prog].iso;
     }
     return currentWorkdays[currentWorkdays.length - 1]?.iso || getTodayIso();
+  }
+
+  // --- Weekly PDCA ---
+  // Plan = 今週のクエスト, Do = daily logs, Check + Act = the boss battle at the end of the week
+  const ACHIEVE_META = {
+    done: { label: '達成', mult: 1.3 },
+    most: { label: 'ほぼ達成', mult: 1.15 },
+    miss: { label: '未達', mult: 1.0 }
+  };
+
+  // A week is identified by its Monday, so it can span two months
+  function getActiveWeekKey(weekNum) {
+    const n = TILE_NODES.find((x) => x.weekNum === weekNum);
+    return n ? n.weekStart : '';
+  }
+  function getWeekDays(weekNum) { return TILE_NODES.filter((n) => n.weekNum === weekNum); }
+  function getPlan(key) { return (state.weekPlans || {})[key] || null; }
+  function getNextWeekKey(weekStart) {
+    const p = weekStart.split('-').map(Number);
+    const dt = new Date(p[0], p[1] - 1, p[2] + 7);
+    return toIsoDate(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+  }
+  // Older reviews were written as KPT
+  function reviewView(r) {
+    if (r.check !== undefined || r.act !== undefined) {
+      return { plan: r.plan || '', achieve: r.achieve || '', check: r.check || '', act: r.act || '' };
+    }
+    return { plan: '', achieve: '', check: [r.keep, r.problem].filter(Boolean).join(' ／ '), act: r.tryAction || '' };
+  }
+  function prevWorkdayIso(iso) {
+    const p = iso.split('-').map(Number);
+    const dt = new Date(p[0], p[1] - 1, p[2]);
+    do { dt.setDate(dt.getDate() - 1); } while (dt.getDay() === 0 || dt.getDay() === 6);
+    return toIsoDate(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+  }
+  function getLongestStreak(logs) {
+    const days = Array.from(new Set(logs.map((l) => l.date))).sort();
+    let best = 0, run = 0, prev = '';
+    days.forEach((d) => {
+      run = (prev && prevWorkdayIso(d) === prev) ? run + 1 : 1;
+      best = Math.max(best, run);
+      prev = d;
+    });
+    return best;
+  }
+  function getDefaultJournalIso() {
+    const t = getTodayIso();
+    if (currentWorkdays.some((d) => d.iso === t)) return t;
+    return getNextWorkdayIso();
+  }
+
+  let planTargetKey = '';
+  function openPlanModal(weekNum) {
+    const wk = weekNum || getFocusWeekNum();
+    const days = getWeekDays(wk);
+    planTargetKey = getActiveWeekKey(wk);
+    const plan = getPlan(planTargetKey);
+    document.getElementById('planWeekLabel').textContent = days.length
+      ? `${days[0].fullShort}〜${days[days.length - 1].fullShort}` : '';
+    document.getElementById('planInput').value = plan ? plan.goal : '';
+    document.getElementById('planFromAct').hidden = !(plan && plan.fromAct && !plan.rewarded);
+    document.getElementById('btnSavePlan').textContent = plan && plan.rewarded ? 'クエストを変更' : 'クエストを受ける（+30 EXP）';
+    document.getElementById('planModal').classList.add('open');
+    setTimeout(() => document.getElementById('planInput').focus(), 60);
+  }
+
+  function savePlan() {
+    const goal = document.getElementById('planInput').value.trim();
+    if (!goal) {
+      showToast('クエストの内容を入力してください', 'icon_bug');
+      document.getElementById('planInput').focus();
+      return;
+    }
+    state.weekPlans = state.weekPlans || {};
+    const prev = state.weekPlans[planTargetKey];
+    const firstTime = !prev || !prev.rewarded;
+    state.weekPlans[planTargetKey] = { goal, rewarded: true, fromAct: prev ? !!prev.fromAct : false };
+    document.getElementById('planModal').classList.remove('open');
+    if (firstTime) {
+      const hero = state.members[0];
+      const leveled = grantExp(hero, 30);
+      if (leveled) sfxLevelUp(); else sfxKudos();
+      showToast(leveled ? `クエスト受注！${hero.name} が Lv.${hero.lv} にアップ！` : 'クエスト受注！+30 EXP', 'icon_key');
+    } else {
+      showToast('クエストを変更しました', 'icon_key');
+    }
+    saveState();
+    renderAll();
   }
 
   // --- Toast Notifications ---
@@ -1988,12 +2157,14 @@
     // Weekly Chapter Labels above scenery
     ctx.font = '12px "DotGothic16", monospace';
     ctx.textAlign = 'left';
-    for (let w = 0; w < 4; w++) {
-      const startNode = TILE_NODES[w * 5];
-      if (!startNode) continue;
+    const weekNums = Array.from(new Set(TILE_NODES.map((n) => n.weekNum)));
+    weekNums.forEach((w) => {
+      const wd = TILE_NODES.filter((n) => n.weekNum === w);
+      const startNode = wd[0];
+      if (!startNode) return;
       const zx = Math.max(46, startNode.x - 32);
-      const bossOfWeek = TILE_NODES[Math.min(TILE_NODES.length - 1, w * 5 + 4)]?.boss || getBossByWeekIndex(w + 1);
-      const label = `${state.activeMonth}月 第${w + 1}週：${bossOfWeek.shortName}`;
+      const bossNodeOfWeek = wd.find((n) => n.isBoss);
+      const label = `${state.activeMonth}月 第${w}週：${bossNodeOfWeek ? bossNodeOfWeek.boss.shortName : '翌月へ'}`;
       const bw = ctx.measureText(label).width + 16;
       ctx.fillStyle = 'rgba(10, 14, 24, 0.86)';
       ctx.fillRect(zx, 10, bw, 23);
@@ -2002,7 +2173,7 @@
       ctx.strokeRect(zx, 10, bw, 23);
       ctx.fillStyle = '#f5ecd4';
       ctx.fillText(label, zx + 8, 25);
-    }
+    });
 
     // Dirt Road connecting real calendar tiles
     ctx.lineCap = 'round';
@@ -2177,7 +2348,6 @@
     renderHud();
     renderWeekBar();
     renderDateInput();
-    renderMemberPicker();
     renderPartyList();
     renderFeed();
   }
@@ -2203,16 +2373,17 @@
     const prog = getCurrentMonthProgress();
     document.getElementById('mapProgressText').textContent = `${prog} / ${currentWorkdays.length} 営業日`;
     document.getElementById('hudMini').textContent = `${state.activeMonth}月 ${prog}/${currentWorkdays.length}日`;
-    const totalLv = state.members.reduce((sum, m) => sum + m.lv, 0);
-    document.getElementById('partyTotalLv').textContent = '合計 Lv.' + totalLv;
   }
 
   // The 5 workdays of the current week, who wrote on each, and the boss at the end
   function getFocusWeekNum() {
     const pending = getPendingBossNodeInMonth();
     if (pending) return pending.weekNum;
+    const today = TILE_NODES.find((n) => n.iso === getTodayIso());
+    if (today) return today.weekNum;
     const prog = getCurrentMonthProgress();
-    return Math.min(Math.ceil(currentWorkdays.length / 5), Math.floor(prog / 5) + 1);
+    const next = TILE_NODES[Math.min(prog, TILE_NODES.length - 1)];
+    return next ? next.weekNum : 1;
   }
 
   function renderWeekBar() {
@@ -2220,11 +2391,27 @@
     const track = document.getElementById('weekTrack');
     const prog = getCurrentMonthProgress();
     const weekNum = getFocusWeekNum();
-    const days = TILE_NODES.slice((weekNum - 1) * 5, weekNum * 5);
+    const days = getWeekDays(weekNum);
+
+    // Plan: this week's quest
+    const plan = getPlan(getActiveWeekKey(weekNum));
+    const questEl = document.getElementById('weekQuest');
+    if (plan && plan.rewarded) {
+      questEl.innerHTML = `<span class="quest-label">今週のクエスト</span><span class="quest-text">${escapeHtml(plan.goal)}</span><button type="button" class="text-btn" data-open-plan="${weekNum}">変更</button>`;
+    } else if (plan) {
+      questEl.innerHTML = `<span class="quest-label">今週のクエスト案</span><span class="quest-text">${escapeHtml(plan.goal)}<br><span class="quest-empty">先週の「次の一手」から作りました</span></span><button type="button" class="btn btn-primary rpg-btn-sm" data-open-plan="${weekNum}">受ける</button>`;
+    } else {
+      questEl.innerHTML = `<span class="quest-label">今週のクエスト</span><span class="quest-text quest-empty">まだ決まっていません。今週やりとげたいことを1つ決めよう</span><button type="button" class="btn btn-primary rpg-btn-sm" data-open-plan="${weekNum}">決める</button>`;
+    }
+    document.getElementById('composerQuest').innerHTML = plan && plan.rewarded
+      ? `<span class="quest-label">今週のクエスト</span>${escapeHtml(plan.goal)}`
+      : `<span class="quest-label">今週のクエスト</span>未設定<button type="button" class="text-btn" data-open-plan="${weekNum}">決める</button>`;
 
     const cells = [];
-    for (let i = 0; i < 5; i++) {
-      const d = days[i];
+    const todayIso = getTodayIso();
+    const hasToday = days.some((x) => x.iso === todayIso);
+    for (let dow = 1; dow <= 5; dow++) {
+      const d = days.find((x) => x.dow === dow);
       if (!d) { cells.push('<div class="week-day blank" aria-hidden="true"></div>'); continue; }
       const writers = [];
       state.logs.filter((l) => l.date === d.iso).forEach((l) => {
@@ -2233,15 +2420,16 @@
       const cleared = state.defeatedBossDates.includes(d.iso);
       const cls = ['week-day'];
       if (d.isBoss) cls.push('boss');
+      const isNext = hasToday ? d.iso === todayIso : d.index === prog + 1;
       if (d.isBoss && cleared) cls.push('cleared');
-      else if (d.index <= prog) cls.push('done');
-      if (d.index === prog + 1) cls.push('next');
+      else if (writers.length) cls.push('done');
+      if (isNext) cls.push('next');
       const who = writers.length
         ? writers.slice(0, 4).map((id) => {
             const m = state.members.find((x) => x.id === id);
             return m ? `<img src="${SPRITES[m.sprite]}" alt="${escapeHtml(m.name)}" title="${escapeHtml(m.name)}" class="pixel">` : '';
           }).join('')
-        : `<span class="week-day-empty">${d.isBoss ? (cleared ? '討伐済' : 'ボス') : (d.index === prog + 1 ? '次はここ' : '')}</span>`;
+        : `<span class="week-day-empty">${d.isBoss ? (cleared ? '討伐済' : 'ボス') : (isNext ? (hasToday ? '今日' : '次はここ') : '')}</span>`;
       cells.push(`<button type="button" class="${cls.join(' ')}" data-goto-date="${d.iso}" aria-label="${d.fullShort} の日誌を書く"><span class="week-day-date">${d.fullShort}</span><span class="week-day-who">${who}</span></button>`);
     }
     track.innerHTML = cells.join('');
@@ -2271,7 +2459,7 @@
       btn.disabled = false;
     } else {
       img.src = SPRITES.icon_chest;
-      title.textContent = bossNode ? '今週のボスは討伐済み' : '今月のボス戦は終了';
+      title.textContent = bossNode ? '今週のボスは討伐済み' : 'この週のボスは翌月のマップに出現';
       desc.textContent = `討伐数 ${state.defeatedBossDates.length}`;
       btn.textContent = 'ボスを見る';
       btn.className = 'btn';
@@ -2281,53 +2469,38 @@
 
   function renderDateInput() {
     const dateInput = document.getElementById('journalDateInput');
-    if (!dateInput.value) dateInput.value = getNextWorkdayIso();
+    if (!dateInput.value) dateInput.value = getDefaultJournalIso();
     document.getElementById('dateHintText').textContent = formatShortDate(dateInput.value);
     const idx = currentWorkdays.findIndex((d) => d.iso === dateInput.value);
     document.getElementById('btnPrevDay').disabled = idx <= 0;
     document.getElementById('btnNextDay').disabled = idx === -1 || idx >= currentWorkdays.length - 1;
   }
 
-  function renderMemberPicker() {
-    const picker = document.getElementById('memberPicker');
-    picker.innerHTML = state.members.map((m) => {
-      const sel = m.id === state.activeMemberId;
-      return `
-      <button type="button" class="member-chip ${sel ? 'selected' : ''}" data-pick-member="${m.id}" role="radio" aria-checked="${sel}">
-        <img src="${SPRITES[m.sprite]}" alt="" class="pixel">
-        <span class="member-chip-name">${escapeHtml(m.name)}</span>
-        <span class="member-chip-lv">Lv.${m.lv}</span>
-      </button>`;
-    }).join('');
-  }
-
   function renderPartyList() {
-    const list = document.getElementById('partyList');
-    list.innerHTML = state.members.map((m) => {
-      const need = expNeededForLevel(m.lv);
-      const expPct = Math.min(100, Math.round((m.exp / need) * 100));
-      const hpPct = Math.min(100, Math.round((m.hp / m.maxHp) * 100));
-      return `
-        <div class="party-card ${m.id === state.activeMemberId ? 'active-member' : ''}" data-select-member="${m.id}" title="${escapeHtml(m.name)} で記録する">
-          <img src="${SPRITES[m.sprite]}" alt="" class="pixel party-avatar">
-          <div class="party-info">
-            <div class="party-top">
-              <span class="party-name">${escapeHtml(m.name)}</span>
-              <span class="party-role">${escapeHtml(m.role)}</span>
-              <span class="party-lv">Lv.${m.lv}</span>
-            </div>
-            <div class="party-bars">
-              <div class="mini-bar" title="EXP ${m.exp}/${need}">EXP<div class="pixel-bar"><div class="pixel-bar-fill fill-exp" style="width:${expPct}%"></div></div></div>
-              <div class="mini-bar" title="HP ${m.hp}/${m.maxHp}">HP<div class="pixel-bar"><div class="pixel-bar-fill fill-hp" style="width:${hpPct}%"></div></div></div>
-            </div>
-            <div class="party-meta">
-              <span>ATK <b>${m.atk || 10}</b></span>
-              <span>連続 <b>${m.streak}</b>日</span>
-              <span>最終 ${formatShortDate(m.lastDate)}</span>
-            </div>
-          </div>
-        </div>`;
-    }).join('');
+    const m = state.members[0];
+    const need = expNeededForLevel(m.lv);
+    const expPct = Math.min(100, Math.round((m.exp / need) * 100));
+    const hpPct = Math.min(100, Math.round((m.hp / m.maxHp) * 100));
+    const rated = state.reviews.map(reviewView).filter((v) => v.achieve);
+    const rate = rated.length
+      ? Math.round((rated.filter((v) => v.achieve !== 'miss').length / rated.length) * 100) + '%'
+      : '—';
+    document.getElementById('partyList').innerHTML = `
+      <div class="hero-card">
+        <img src="${SPRITES[m.sprite]}" alt="" class="pixel hero-sprite">
+        <div class="hero-main">
+          <div class="hero-name-row"><span class="hero-name">${escapeHtml(m.name)}</span><span class="hero-lv">Lv.${m.lv}</span></div>
+          <div class="hero-role">${escapeHtml(m.role)}</div>
+          <div class="hero-bar"><span>EXP</span><div class="pixel-bar"><div class="pixel-bar-fill fill-exp" style="width:${expPct}%"></div></div><span>${m.exp}/${need}</span></div>
+          <div class="hero-bar"><span>HP</span><div class="pixel-bar"><div class="pixel-bar-fill fill-hp" style="width:${hpPct}%"></div></div><span>${m.hp}/${m.maxHp}</span></div>
+        </div>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>ATK</dt><dd>${m.atk || 10}</dd></div>
+        <div><dt>連続記録</dt><dd>${m.streak || 0}日</dd></div>
+        <div><dt>ボス討伐</dt><dd>${state.defeatedBossDates.length}</dd></div>
+        <div><dt>達成率</dt><dd>${rate}</dd></div>
+      </dl>`;
   }
 
   function renderFeed() {
@@ -2341,54 +2514,44 @@
         return;
       }
       container.innerHTML = filteredLogs.map((log) => {
-        const m = state.members.find((x) => x.id === log.memberId) || state.members[0];
         const tagInfo = TAG_META[log.tag] || TAG_META.progress;
         const rank = log.rank && log.rank !== '通常' ? `<span class="log-rank">${escapeHtml(log.rank)}</span>` : '';
         return `
           <article class="log-item">
-            <img src="${SPRITES[m.sprite]}" alt="" class="pixel log-avatar">
-            <div class="log-body">
-              <div class="log-meta">
-                <span class="log-author">${escapeHtml(m.name)}</span>
-                <span>${formatShortDate(log.date)}</span>
-                ${rank}
-              </div>
-              <p class="log-text">${escapeHtml(log.text)}</p>
-              <div class="log-footer">
-                <span class="log-cat">
-                  <img src="${SPRITES[tagInfo.icon]}" alt="" class="pixel">
-                  <span>${tagInfo.label}</span>
-                  <span class="log-exp">+${log.exp} EXP</span>
-                </span>
-                <button type="button" class="kudos-btn" data-kudos-id="${log.id}" aria-label="${escapeHtml(m.name)}にありがとうを送る（現在${log.kudos}）">
-                  <img src="${SPRITES.icon_thanks}" alt="" class="pixel">
-                  <span>ありがとう</span>
-                  <span class="kudos-count">${log.kudos}</span>
-                </button>
-              </div>
+            <div class="log-meta">
+              <span class="log-date">${formatShortDate(log.date)}</span>
+              <span class="log-cat"><img src="${SPRITES[tagInfo.icon]}" alt="" class="pixel"><span>${tagInfo.label}</span></span>
+              ${rank}
+              <span class="log-exp">+${log.exp} EXP</span>
             </div>
+            <p class="log-text">${escapeHtml(log.text)}</p>
           </article>`;
       }).join('');
     } else {
       const filteredReviews = state.reviews.filter((r) => (r.stage || getStageForIso(r.bossDate)) === state.activeStage);
       if (filteredReviews.length === 0) {
-        container.innerHTML = `<p class="feed-empty">${stageLabel}の週次レビューはまだありません。5営業日進むとボスが出現します。</p>`;
+        container.innerHTML = `<p class="feed-empty">${stageLabel}の週次PDCAはまだありません。毎週金曜にボスが出現します。</p>`;
         return;
       }
-      container.innerHTML = filteredReviews.map((rev) => `
+      container.innerHTML = filteredReviews.map((rev) => {
+        const v = reviewView(rev);
+        const ach = v.achieve ? `<span class="review-achieve ${v.achieve}">${ACHIEVE_META[v.achieve].label}</span>` : '';
+        return `
         <article class="review-card">
           <div class="review-card-head">
             <div class="review-card-title">
               <img src="${SPRITES[rev.bossSprite || 'boss_dragon']}" alt="" class="pixel">
               <span>${formatShortDate(rev.bossDate)} ${escapeHtml(rev.bossName)}</span>
             </div>
+            ${ach}
           </div>
           <div class="review-kpt">
-            <div class="review-kpt-row"><strong>成果</strong><span>${escapeHtml(rev.keep)}</span></div>
-            <div class="review-kpt-row"><strong>課題</strong><span>${escapeHtml(rev.problem)}</span></div>
-            <div class="review-kpt-row"><strong>次の一手</strong><span>${escapeHtml(rev.tryAction)}</span></div>
+            ${v.plan ? `<div class="review-kpt-row"><strong>P 目標</strong><span>${escapeHtml(v.plan)}</span></div>` : ''}
+            <div class="review-kpt-row"><strong>C 結果</strong><span>${escapeHtml(v.check)}</span></div>
+            <div class="review-kpt-row"><strong>A 次の一手</strong><span>${escapeHtml(v.act)}</span></div>
           </div>
-        </article>`).join('');
+        </article>`;
+      }).join('');
     }
   }
 
@@ -2465,8 +2628,11 @@
     const newProg = Math.max(curProg, targetNode.index);
     state.monthProgress[mk] = newProg;
 
-    member.lastDate = targetNode.iso;
-    member.streak += 1;
+    // Streak = consecutive workdays with a record
+    if (!member.lastDate || targetNode.iso > member.lastDate) {
+      member.streak = member.lastDate === prevWorkdayIso(targetNode.iso) ? (member.streak || 0) + 1 : 1;
+      member.lastDate = targetNode.iso;
+    }
 
     // Party cohesion: keep teammates within 1 step of the frontier
     state.members.forEach((other) => {
@@ -2500,7 +2666,6 @@
       atkGain: pw.atkGain,
       charCount: pw.len,
       rank: pw.rank,
-      kudos: 0,
       time: targetNode.fullShort
     });
 
@@ -2522,7 +2687,7 @@
     }
 
     // Advance date picker to the next workday automatically
-    document.getElementById('journalDateInput').value = getNextWorkdayIso();
+    document.getElementById('journalDateInput').value = getDefaultJournalIso();
 
     saveState();
     renderAll();
@@ -2544,29 +2709,25 @@
     maxHp: 300,
     damageMult: 1.0,
     overkillBonus: false,
-    keep: '',
-    problem: '',
-    tryAction: ''
+    weekKey: '',
+    plan: '',
+    achieve: '',
+    check: '',
+    act: ''
   };
 
   const BATTLE_PROMPTS = [
     {
-      label: '【ターン1：物理こうげき】今週チームでうまくいった成果（Keep）を書こう！',
-      placeholder: '例：モバイル画面の調整とAPI結合を全員で協力して完了できた',
-      sample: '1行日誌で進捗が見えやすくなり、スマホUI実装とキャッシュ改善を期限内に完了できた！',
-      btn: '成果でこうげき！（次へ）'
+      label: 'C ふり返り：クエストの達成度を選んで、結果とその理由を書こう',
+      placeholder: '例：結合テストは木曜に全件パス。月曜に仕様の不明点を潰したのが効いた',
+      sample: '決済APIの結合テストは木曜に全件パスできた。月曜に仕様の不明点を先に潰したのが効いた。一方でレビュー待ちで半日止まった。',
+      btn: 'ふり返りでこうげき！'
     },
     {
-      label: '【ターン2：魔法ブレイク】今週つまずいた課題・改善したい点（Problem）を書こう！',
-      placeholder: '例：レビュー待ちが夕方以降に集中して少し滞留した',
-      sample: 'PRレビューが夕方に集中しがちで、テスト環境の待ち時間が発生した。',
-      btn: '課題をぶつけて防御崩し！（次へ）'
-    },
-    {
-      label: '【ターン3：パーティ奥義】来週ためす具体的な一手（Try）を宣言しよう！',
-      placeholder: '例：毎日14時に15分だけレビュータイムを確保する',
-      sample: '毎日14時にチームでレビュータイムを15分設け、詰まりをその日のうちに解消する！',
-      btn: 'パーティ総攻撃でトドメ！'
+      label: 'A 次の一手：来週なにを変える？（来週のクエスト案になります）',
+      placeholder: '例：レビュー依頼は午前中に出して、待ち時間を減らす',
+      sample: 'レビュー依頼は午前中に出し、レビュー待ちの間に次のタスクの調査を進める。',
+      btn: '次の一手でトドメ！'
     }
   ];
 
@@ -2597,6 +2758,10 @@
   function openBossModal(targetNode) {
     const node = targetNode || getPendingBossNodeInMonth() || TILE_NODES.find((n) => n.isBoss) || TILE_NODES[4];
     const bossObj = (node && node.boss) ? node.boss : BOSS_CATALOG[0];
+    const weekNum = node ? node.weekNum : 1;
+    const weekKey = getActiveWeekKey(weekNum);
+    const plan = getPlan(weekKey);
+    const planGoal = plan && plan.rewarded ? plan.goal : '';
 
     battleState = {
       bossNode: node,
@@ -2604,47 +2769,62 @@
       turn: 0,
       hp: bossObj.hp,
       maxHp: bossObj.hp,
-      keep: '',
-      problem: '',
-      tryAction: ''
+      damageMult: 1.0,
+      overkillBonus: false,
+      weekKey,
+      plan: planGoal,
+      achieve: '',
+      check: '',
+      act: ''
     };
 
     const dateLabel = node ? node.fullShort : formatShortDate(getTodayIso());
-    document.getElementById('bossModalTitle').textContent = `BOSS BATTLE — ${dateLabel} 週次レビュー`;
+    document.getElementById('bossModalTitle').textContent = `BOSS BATTLE ${dateLabel}`;
     applyActiveBossToArena();
 
     document.getElementById('bossPartyRow').innerHTML = state.members.map((m) =>
       `<img src="${SPRITES[m.sprite]}" alt="${escapeHtml(m.name)}" class="pixel">`
     ).join('');
 
-    // Past 5 workdays recap
-    const endIdx = node ? node.index : 5;
-    const startIdx = Math.max(1, endIdx - 4);
-    const startIso = TILE_NODES[startIdx - 1]?.iso || '';
-    const endIso = node?.iso || '';
+    // Do: this week's journal
+    const days = getWeekDays(weekNum);
+    const startIso = node ? node.weekStart : (days[0] ? days[0].iso : '');
+    const endIso = node ? node.iso : (days[days.length - 1] ? days[days.length - 1].iso : '');
     const weekLogs = state.logs.filter((l) => l.date >= startIso && l.date <= endIso);
-
     const weekChars = weekLogs.reduce((sum, l) => sum + (l.text ? l.text.length : 0), 0);
-    const partyAtk = state.members.reduce((sum, m) => sum + (m.atk || 10), 0);
-    // Base 1.0x + up to +1.0x from weekly writing volume (500 chars = +1.0x) + ATK bonus
-    const mult = Math.min(2.5, 1.0 + (weekChars / 450) + Math.max(0, partyAtk - 40) * 0.015);
+    const atk = state.members.reduce((sum, m) => sum + (m.atk || 10), 0);
+    const mult = Math.min(2.5, 1.0 + (weekChars / 300) + Math.max(0, atk - 10) * 0.02);
     battleState.damageMult = Number(mult.toFixed(2));
-    battleState.overkillBonus = false;
-    document.getElementById('bossPowerSummary').textContent = `今週の記述量：${weekChars}字 ／ パーティATK：${partyAtk}`;
+    document.getElementById('bossPowerSummary').textContent = `今週の記述量：${weekChars}字 ／ ATK：${atk}`;
     document.getElementById('bossMultiplierText').textContent = `攻撃倍率 ${battleState.damageMult.toFixed(2)}x`;
 
-    document.getElementById('weekRecapTitle').textContent = `${formatShortDate(startIso)}〜${formatShortDate(endIso)} のパーティ冒険記録（${weekLogs.length}件）`;
+    document.getElementById('weekRecapTitle').textContent = `D 今週の日誌：${formatShortDate(startIso)}〜${formatShortDate(endIso)}（${weekLogs.length}件）`;
     const recapList = document.getElementById('weekRecapList');
-    if (weekLogs.length === 0) {
-      recapList.innerHTML = '<li>まだこの週の記録がありません。</li>';
-    } else {
-      recapList.innerHTML = weekLogs.slice(0, 10).map((l) => {
-        const m = state.members.find((x) => x.id === l.memberId) || state.members[0];
-        return `<li>[${formatShortDate(l.date)}] ${escapeHtml(m.name)}：${escapeHtml(l.text)}</li>`;
-      }).join('');
-    }
+    recapList.innerHTML = weekLogs.length === 0
+      ? '<li>この週の日誌はまだありません。</li>'
+      : weekLogs.slice(0, 10).map((l) => `<li>[${formatShortDate(l.date)}] ${escapeHtml(l.text)}</li>`).join('');
 
-    document.getElementById('battleTurnBox').style.display = 'block';
+    // P and D are already behind you when the boss appears
+    const stepP = document.getElementById('pdcaP');
+    stepP.classList.toggle('done', !!planGoal);
+    stepP.querySelector('small').textContent = planGoal ? '設定済み' : '未設定';
+    const stepD = document.getElementById('pdcaD');
+    stepD.classList.toggle('done', weekLogs.length > 0);
+    stepD.querySelector('small').textContent = `${weekLogs.length}件`;
+    document.getElementById('battlePlanBox').innerHTML = planGoal
+      ? `<span class="quest-label">P 今週のクエスト</span><p>${escapeHtml(planGoal)}</p>`
+      : `<span class="quest-label">P 今週のクエスト</span><p class="quest-empty">この週はクエストを決めていませんでした。今週の日誌をもとにふり返ろう。</p>`;
+    document.querySelectorAll('#achieveRow .achieve-btn').forEach((b) => {
+      b.classList.remove('selected');
+      b.setAttribute('aria-checked', 'false');
+    });
+
+    // A boss further down the road can be looked at, not fought
+    const locked = !!node && node.index > getCurrentMonthProgress();
+    const lockedNote = document.getElementById('bossLockedNote');
+    lockedNote.hidden = !locked;
+    lockedNote.textContent = locked ? `このボスは ${node.fullShort} に出現します。その日まで日誌を書き進めよう。` : '';
+    document.getElementById('battleTurnBox').style.display = locked ? 'none' : 'block';
     document.getElementById('battleVictoryBox').style.display = 'none';
     updateBattleTurnUI();
     document.getElementById('bossModal').classList.add('open');
@@ -2657,35 +2837,44 @@
     input.value = '';
     input.placeholder = p.placeholder;
     document.getElementById('btnBattleAttack').textContent = p.btn;
-
-    for (let i = 0; i < 3; i++) {
+    document.getElementById('achieveRow').hidden = battleState.turn !== 0;
+    document.getElementById('battlePlanBox').hidden = battleState.turn !== 0;
+    for (let i = 0; i < 2; i++) {
       const el = document.getElementById('step' + i);
       el.classList.remove('current', 'done');
       if (i < battleState.turn) el.classList.add('done');
       else if (i === battleState.turn) el.classList.add('current');
     }
+    const achieve = ACHIEVE_META[battleState.achieve];
+    document.querySelector('#step0 small').textContent = achieve ? achieve.label : '';
   }
 
   function executeBattleTurn() {
-    const val = document.getElementById('battleInput').value.trim();
+    const input = document.getElementById('battleInput');
+    const val = input.value.trim();
+    if (battleState.turn === 0 && !battleState.achieve) {
+      showToast('まずクエストの達成度を選んでください', 'icon_bug');
+      return;
+    }
     if (!val) {
-      showToast('振り返り内容を入力して攻撃しよう！', 'icon_bug');
-      document.getElementById('battleInput').focus();
+      showToast(battleState.turn === 0 ? 'ふり返りを書いてこうげきしよう' : '来週の一手を書いてトドメを刺そう', 'icon_bug');
+      input.focus();
       return;
     }
 
-    if (battleState.turn === 0) battleState.keep = val;
-    else if (battleState.turn === 1) battleState.problem = val;
-    else battleState.tryAction = val;
+    if (battleState.turn === 0) battleState.check = val;
+    else battleState.act = val;
 
-    const baseDmg = Math.ceil(battleState.maxHp / 3);
+    const baseDmg = Math.ceil(battleState.maxHp / 2);
     const reviewBonus = val.length >= 40 ? 1.2 : 1.0;
-    let dmg = Math.round(baseDmg * battleState.damageMult * reviewBonus);
-    if (battleState.turn === 2 && dmg < battleState.hp) {
-      dmg = battleState.hp; // Guarantee defeat by turn 3
+    const achieveMult = battleState.turn === 0 ? ((ACHIEVE_META[battleState.achieve] || {}).mult || 1) : 1;
+    let dmg = Math.round(baseDmg * battleState.damageMult * reviewBonus * achieveMult);
+    if (battleState.turn === 0 && dmg >= battleState.hp) {
+      // Strong first hit: bonus EXP, but the boss holds on so the Act turn still happens
+      battleState.overkillBonus = true;
+      dmg = battleState.hp - 1;
     }
-    const isOverkill = (battleState.turn < 2 && dmg >= battleState.hp);
-    if (isOverkill) battleState.overkillBonus = true;
+    if (battleState.turn === 1 && dmg < battleState.hp) dmg = battleState.hp;
 
     battleState.hp = Math.max(0, battleState.hp - dmg);
 
@@ -2699,7 +2888,7 @@
     void arena.offsetWidth;
     arena.classList.add('shake');
     sprite.classList.add('hit');
-    pop.textContent = (reviewBonus > 1 || battleState.damageMult >= 1.35) ? `CRITICAL -${dmg}!!` : `-${dmg}!`;
+    pop.textContent = (reviewBonus > 1 || battleState.damageMult >= 1.35 || battleState.overkillBonus) ? `CRITICAL -${dmg}!!` : `-${dmg}!`;
     pop.classList.add('show');
     setTimeout(() => sprite.classList.remove('hit'), 260);
 
@@ -2707,13 +2896,11 @@
     document.getElementById('bossHpBar').style.width = `${Math.round((battleState.hp / battleState.maxHp) * 100)}%`;
 
     if (battleState.hp <= 0) {
-      if (!battleState.keep) battleState.keep = '（早期撃破により自動達成）';
-      if (!battleState.problem) battleState.problem = '（記述量ボーナスで一撃突破）';
-      if (!battleState.tryAction) battleState.tryAction = '（来週もこのペースで記録を継続）';
-      const bonusMsg = battleState.overkillBonus
-        ? '圧倒的な記述量で早期撃破！全員に基本 +100 EXP ＋ 早期討伐ボーナス +50 EXP！'
-        : 'パーティ全員がボーナス経験値 +100 EXP を獲得！この討伐記録は「考課まとめ」に自動反映されます。';
-      document.getElementById('victoryBonusText').innerHTML = bonusMsg;
+      const ach = ACHIEVE_META[battleState.achieve];
+      const exp = battleState.overkillBonus ? 150 : 100;
+      document.getElementById('victoryBonusText').textContent =
+        `クエスト結果：${ach ? ach.label : '—'}。+${exp} EXP を獲得${battleState.overkillBonus ? '（強力なふり返りボーナス込み）' : ''}。` +
+        '「次の一手」は来週のクエスト案に入れました。';
       setTimeout(() => {
         sfxVictory();
         sprite.classList.add('defeated');
@@ -2727,20 +2914,26 @@
   }
 
   function completeBossVictory() {
-    const bossIso = battleState.bossNode ? battleState.bossNode.iso : getTodayIso();
+    const node = battleState.bossNode;
+    const bossIso = node ? node.iso : getTodayIso();
     if (!state.defeatedBossDates.includes(bossIso)) {
       state.defeatedBossDates.push(bossIso);
     }
 
     const bonusExp = battleState.overkillBonus ? 150 : 100;
-    const lvUpNames = [];
-    state.members.forEach((m) => {
-      if (grantExp(m, bonusExp)) lvUpNames.push(m.name);
-      m.hp = m.maxHp;
-    });
+    const hero = state.members[0];
+    const leveled = grantExp(hero, bonusExp);
+    hero.hp = hero.maxHp;
+
+    // Act becomes next week's quest draft (unless next week's quest is already accepted)
+    const nextKey = getNextWeekKey(battleState.weekKey || (node ? node.weekStart : bossIso));
+    state.weekPlans = state.weekPlans || {};
+    const nextPlan = state.weekPlans[nextKey];
+    if (battleState.act && !(nextPlan && nextPlan.rewarded)) {
+      state.weekPlans[nextKey] = { goal: battleState.act, rewarded: false, fromAct: true };
+    }
 
     const today = new Date();
-    const dateStr = `${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`;
     state.reviews.unshift({
       id: 'rev_' + Date.now(),
       stage: getStageForIso(bossIso),
@@ -2748,10 +2941,12 @@
       bossId: battleState.boss.id,
       bossName: battleState.boss.name,
       bossSprite: battleState.boss.sprite,
-      keep: battleState.keep,
-      problem: battleState.problem,
-      tryAction: battleState.tryAction,
-      date: dateStr
+      weekKey: battleState.weekKey,
+      plan: battleState.plan,
+      achieve: battleState.achieve,
+      check: battleState.check,
+      act: battleState.act,
+      date: `${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`
     });
 
     state.activeFeedTab = 'reviews';
@@ -2762,141 +2957,110 @@
     saveState();
     renderAll();
     document.getElementById('bossModal').classList.remove('open');
-
-    if (lvUpNames.length > 0) {
-      showToast(`ボス討伐！${lvUpNames.join('・')} がレベルアップ！`, 'icon_chest');
-    } else {
-      showToast('週次レビュー完了！全員が +100 EXP 獲得！', 'icon_chest');
-    }
+    showToast(leveled ? `ボス討伐！${hero.name} が Lv.${hero.lv} にアップ！` : `ボス討伐！+${bonusExp} EXP`, 'icon_chest');
   }
 
   // --- Performance Evaluation Summary (人事考課まとめ) ---
   function openEvalModal() {
     document.getElementById('evalStageSelect').value = state.activeStage;
-    const memberSel = document.getElementById('evalMemberSelect');
-    memberSel.innerHTML = `<option value="all">パーティ全員（チーム総括）</option>` +
-      state.members.map((m) => `<option value="${m.id}">${escapeHtml(m.name)}（${escapeHtml(m.role)}）</option>`).join('');
-    memberSel.value = state.activeMemberId;
     renderEvalReport();
     document.getElementById('evalModal').classList.add('open');
   }
 
   function renderEvalReport() {
     const stageFilter = document.getElementById('evalStageSelect').value;
-    const memberFilter = document.getElementById('evalMemberSelect').value;
-
-    const logs = state.logs.filter((l) => {
-      const st = l.stage || getStageForIso(l.date);
-      const okStage = stageFilter === 'all' || st === stageFilter;
-      const okMember = memberFilter === 'all' || l.memberId === memberFilter;
-      return okStage && okMember;
-    }).sort((a, b) => (a.date > b.date ? 1 : -1));
-
-    const reviews = state.reviews.filter((r) => {
-      const st = r.stage || getStageForIso(r.bossDate);
-      return stageFilter === 'all' || st === stageFilter;
-    }).sort((a, b) => (a.bossDate > b.bossDate ? 1 : -1));
-
-    const totalKudos = logs.reduce((sum, l) => sum + (l.kudos || 0), 0);
+    const inStage = (st) => stageFilter === 'all' || st === stageFilter;
+    const hero = state.members[0];
+    const logs = state.logs.filter((l) => inStage(l.stage || getStageForIso(l.date)))
+      .sort((a, b) => (a.date > b.date ? 1 : -1));
+    const reviews = state.reviews.filter((r) => inStage(r.stage || getStageForIso(r.bossDate)))
+      .sort((a, b) => (a.bossDate > b.bossDate ? 1 : -1));
+    const views = reviews.map((r) => ({ r, v: reviewView(r) }));
+    const rated = views.filter((x) => x.v.achieve);
+    const count = (k) => rated.filter((x) => x.v.achieve === k).length;
+    const rate = rated.length ? Math.round(((count('done') + count('most')) / rated.length) * 100) + '%' : '—';
     const totalExp = logs.reduce((sum, l) => sum + (l.exp || 0), 0);
+    const daysWritten = new Set(logs.map((l) => l.date)).size;
 
     document.getElementById('evalStatsGrid').innerHTML = `
-      <div class="eval-stat-card"><div class="eval-stat-num">${logs.length}</div><div class="eval-stat-lbl">記録件数</div></div>
-      <div class="eval-stat-card"><div class="eval-stat-num">${reviews.length}</div><div class="eval-stat-lbl">週次ボス討伐</div></div>
-      <div class="eval-stat-card"><div class="eval-stat-num">${totalKudos}</div><div class="eval-stat-lbl">獲得ありがとう</div></div>
+      <div class="eval-stat-card"><div class="eval-stat-num">${logs.length}</div><div class="eval-stat-lbl">日誌</div></div>
+      <div class="eval-stat-card"><div class="eval-stat-num">${reviews.length}</div><div class="eval-stat-lbl">週次PDCA</div></div>
+      <div class="eval-stat-card"><div class="eval-stat-num">${rate}</div><div class="eval-stat-lbl">クエスト達成率</div></div>
       <div class="eval-stat-card"><div class="eval-stat-num">${totalExp}</div><div class="eval-stat-lbl">獲得EXP</div></div>
     `;
 
     const periodTitle = stageFilter === 'h1' ? '2026年度 上期（4月〜9月）'
       : stageFilter === 'h2' ? '2026年度 下期（10月〜3月）'
       : '2026年度 通期（4月〜3月）';
-    const targetObj = memberFilter === 'all' ? null : state.members.find((m) => m.id === memberFilter);
-    const targetName = targetObj ? `${targetObj.name}（${targetObj.role} / Lv.${targetObj.lv}）` : 'パーティ全員';
-
-    const achievements = logs.filter((l) => l.tag === 'progress' || l.tag === 'release');
-    const bugFixes = logs.filter((l) => l.tag === 'bug');
-    const teamCare = logs.filter((l) => l.tag === 'refresh' || (l.kudos || 0) >= 3);
-
+    const none = '- （該当する記録がありません）';
     const lines = [];
-    lines.push(`# 人事考課・自己評価ドラフト（${periodTitle}）`);
-    lines.push(`対象：${targetName}`);
-    lines.push(`活動サマリ：日誌 ${logs.length}件 ／ 週次レビュー討伐 ${reviews.length}回 ／ ありがとう獲得 ${totalKudos}件`);
+    lines.push(`# 自己評価ドラフト（${periodTitle}）`);
+    lines.push(`対象：${hero.name}（${hero.role} / Lv.${hero.lv}）`);
+    lines.push(`活動サマリ：日誌 ${logs.length}件（記録した営業日 ${daysWritten}日・最長連続 ${getLongestStreak(logs)}日）／ 週次PDCA ${reviews.length}回（達成 ${count('done')}・ほぼ達成 ${count('most')}・未達 ${count('miss')}）`);
     lines.push('');
     lines.push('## 1. 主な業務実績・リリース成果');
-    if (achievements.length === 0) {
-      lines.push('- （該当する記録がありません）');
-    } else {
-      achievements.forEach((l) => {
-        const m = state.members.find((x) => x.id === l.memberId);
-        const who = memberFilter === 'all' && m ? `[${m.name}] ` : '';
-        lines.push(`- ${formatShortDate(l.date)} ${who}${l.text}（${TAG_META[l.tag]?.label || ''} / ありがとう${l.kudos}）`);
-      });
-    }
+    const achievements = logs.filter((l) => l.tag === 'progress' || l.tag === 'release');
+    if (achievements.length === 0) lines.push(none);
+    achievements.forEach((l) => lines.push(`- ${formatShortDate(l.date)} ${l.text}（${TAG_META[l.tag]?.label || ''}）`));
     lines.push('');
-    lines.push('## 2. 課題解決・品質改善（バグ退治・最適化）');
-    if (bugFixes.length === 0) {
-      lines.push('- （該当する記録がありません）');
-    } else {
-      bugFixes.forEach((l) => {
-        const m = state.members.find((x) => x.id === l.memberId);
-        const who = memberFilter === 'all' && m ? `[${m.name}] ` : '';
-        lines.push(`- ${formatShortDate(l.date)} ${who}${l.text}`);
-      });
-    }
+    lines.push('## 2. 課題解決・品質改善');
+    const bugFixes = logs.filter((l) => l.tag === 'bug');
+    if (bugFixes.length === 0) lines.push(none);
+    bugFixes.forEach((l) => lines.push(`- ${formatShortDate(l.date)} ${l.text}`));
     lines.push('');
-    lines.push('## 3. 週次レビュー（ボス討伐）での振り返り・改善アクション');
-    if (reviews.length === 0) {
-      lines.push('- （この期間の週次レビュー討伐記録はまだありません）');
-    } else {
-      reviews.forEach((r) => {
-        lines.push(`- ${formatShortDate(r.bossDate)}【${r.bossName} 討伐】`);
-        lines.push(`  - 成果(Keep)：${r.keep}`);
-        lines.push(`  - 課題(Problem)：${r.problem}`);
-        lines.push(`  - 改善(Try)：${r.tryAction}`);
-      });
-    }
+    lines.push('## 3. 週次PDCA（目標設定とふり返り）');
+    if (views.length === 0) lines.push('- （この期間の週次PDCAはまだありません）');
+    views.forEach(({ r, v }) => {
+      lines.push(`- ${formatShortDate(r.bossDate)}までの週`);
+      if (v.plan) lines.push(`  - 目標(Plan)：${v.plan}`);
+      lines.push(`  - 結果(Check)：${v.achieve ? `［${ACHIEVE_META[v.achieve].label}］` : ''}${v.check}`);
+      lines.push(`  - 改善(Act)：${v.act}`);
+    });
     lines.push('');
-    lines.push('## 4. チーム貢献・周囲からの感謝（ありがとう多数）');
-    if (teamCare.length === 0) {
-      lines.push('- （該当する記録がありません）');
-    } else {
-      teamCare.forEach((l) => {
-        const m = state.members.find((x) => x.id === l.memberId);
-        const who = memberFilter === 'all' && m ? `[${m.name}] ` : '';
-        lines.push(`- ${formatShortDate(l.date)} ${who}${l.text}（ありがとう ${l.kudos}件）`);
-      });
-    }
+    lines.push('## 4. コンディション管理');
+    const refresh = logs.filter((l) => l.tag === 'refresh');
+    if (refresh.length === 0) lines.push(none);
+    refresh.forEach((l) => lines.push(`- ${formatShortDate(l.date)} ${l.text}`));
 
     document.getElementById('evalDraftArea').value = lines.join('\n');
   }
 
-  // --- Party Customize Modal ---
+  // --- Character Setup ---
   function openPartyEditModal() {
-    const rows = document.getElementById('partyEditRows');
-    rows.innerHTML = state.members.map((m) => `
-      <div class="party-edit-row" data-edit-id="${m.id}">
-        <img src="${SPRITES[m.sprite]}" alt="" class="pixel" style="height:40px;width:auto;margin:0 auto;">
-        <input type="text" class="field-input edit-name" value="${escapeHtml(m.name)}" maxlength="12" aria-label="名前">
-        <input type="text" class="field-input edit-role" value="${escapeHtml(m.role)}" maxlength="16" aria-label="ジョブ">
+    const m = state.members[0];
+    document.getElementById('partyEditNote').textContent = isFirstRun
+      ? 'ようこそ。まずは冒険に出るキャラの名前と見た目を決めよう（あとから変更できます）。'
+      : '名前・見た目・ジョブ名を変更できます。';
+    document.getElementById('partyEditRows').innerHTML = `
+      <label class="field-label" for="heroNameInput">名前</label>
+      <input type="text" id="heroNameInput" class="field-input" maxlength="12" value="${escapeHtml(m.name)}">
+      <p class="field-label" id="heroLookLabel">見た目</p>
+      <div class="look-picker" role="radiogroup" aria-labelledby="heroLookLabel">
+        ${HERO_LOOKS.map((h) => `
+          <button type="button" class="look-btn ${h.sprite === m.sprite ? 'selected' : ''}" data-look="${h.sprite}" data-role="${h.role}" role="radio" aria-checked="${h.sprite === m.sprite}">
+            <img src="${SPRITES[h.sprite]}" alt="" class="pixel"><span>${h.role}</span>
+          </button>`).join('')}
       </div>
-    `).join('');
+      <label class="field-label" for="heroRoleInput">ジョブ名（自由に変更できます）</label>
+      <input type="text" id="heroRoleInput" class="field-input" maxlength="16" value="${escapeHtml(m.role)}">`;
     document.getElementById('partyEditModal').classList.add('open');
   }
 
   function savePartyEdit() {
-    document.querySelectorAll('#partyEditRows .party-edit-row').forEach((row) => {
-      const id = row.dataset.editId;
-      const m = state.members.find((x) => x.id === id);
-      if (!m) return;
-      const newName = row.querySelector('.edit-name').value.trim();
-      const newRole = row.querySelector('.edit-role').value.trim();
-      if (newName) m.name = newName;
-      if (newRole) m.role = newRole;
-    });
+    const m = state.members[0];
+    const name = document.getElementById('heroNameInput').value.trim();
+    const role = document.getElementById('heroRoleInput').value.trim();
+    const look = document.querySelector('#partyEditRows .look-btn.selected');
+    if (name) m.name = name;
+    if (role) m.role = role;
+    if (look) m.sprite = look.dataset.look;
+    const wasFirstRun = isFirstRun;
+    isFirstRun = false;
     saveState();
     renderAll();
     document.getElementById('partyEditModal').classList.remove('open');
-    showToast('パーティ編成を更新しました！', 'icon_star');
+    showToast(wasFirstRun ? `${m.name} の冒険が始まった！` : 'キャラ設定を保存しました', 'icon_star');
+    if (wasFirstRun) setTimeout(() => openPlanModal(), 500);
   }
 
   // --- Clipboard Helper ---
@@ -2931,7 +3095,7 @@
     state.activeMonth = Number(btn.dataset.month);
     state.activeStage = (state.activeMonth >= 4 && state.activeMonth <= 9) ? 'h1' : 'h2';
     rebuildMonthMap();
-    document.getElementById('journalDateInput').value = getNextWorkdayIso();
+    document.getElementById('journalDateInput').value = getDefaultJournalIso();
     saveState();
     renderAll();
     centerCameraOnIndex(Math.max(1, getCurrentMonthProgress()), true);
@@ -2949,26 +3113,6 @@
   }
   document.getElementById('btnPrevDay').addEventListener('click', () => stepWorkday(-1));
   document.getElementById('btnNextDay').addEventListener('click', () => stepWorkday(1));
-
-  document.getElementById('memberPicker').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-pick-member]');
-    if (!btn) return;
-    state.activeMemberId = btn.dataset.pickMember;
-    saveState();
-    renderAll();
-    const m = state.members.find((x) => x.id === state.activeMemberId);
-    if (m) centerCameraOnIndex(getMemberTileIndexInActiveMonth(m), false);
-  });
-
-  document.getElementById('partyList').addEventListener('click', (e) => {
-    const card = e.target.closest('[data-select-member]');
-    if (!card) return;
-    state.activeMemberId = card.dataset.selectMember;
-    saveState();
-    renderAll();
-    const m = state.members.find((x) => x.id === state.activeMemberId);
-    if (m) centerCameraOnIndex(getMemberTileIndexInActiveMonth(m), false);
-  });
 
   document.getElementById('tagRow').addEventListener('click', (e) => {
     const btn = e.target.closest('.tag-btn');
@@ -3019,34 +3163,13 @@
     });
   });
 
-  document.getElementById('feedContainer').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-kudos-id]');
-    if (!btn) return;
-    const log = state.logs.find((l) => l.id === btn.dataset.kudosId);
-    if (!log) return;
-    log.kudos += 1;
-    const author = state.members.find((m) => m.id === log.memberId);
-    if (author) {
-      const lvUp = grantExp(author, 10);
-      if (lvUp) {
-        sfxLevelUp();
-        showToast(`ありがとう効果で ${author.name} が Lv.${author.lv} にアップ！`, 'icon_thanks');
-      } else {
-        sfxKudos();
-        showToast(`${author.name} に「ありがとう」を送った！（+10 EXP）`, 'icon_thanks');
-      }
-    }
-    saveState();
-    renderAll();
-  });
-
   // Map controls
   document.getElementById('btnCenterMap').addEventListener('click', () => {
     centerCameraOnIndex(Math.max(1, getCurrentMonthProgress()), false);
   });
   document.getElementById('btnStartBossFromBanner').addEventListener('click', () => {
     const wk = getFocusWeekNum();
-    openBossModal(getPendingBossNodeInMonth() || TILE_NODES.slice((wk - 1) * 5, wk * 5).find((n) => n.isBoss));
+    openBossModal(getPendingBossNodeInMonth() || getWeekDays(wk).find((n) => n.isBoss));
   });
 
   // Boss modal controls + Boss variation switcher
@@ -3074,7 +3197,6 @@
     document.getElementById('evalModal').classList.remove('open');
   });
   document.getElementById('evalStageSelect').addEventListener('change', renderEvalReport);
-  document.getElementById('evalMemberSelect').addEventListener('change', renderEvalReport);
   document.getElementById('btnCopyEvalDraft').addEventListener('click', () => {
     copyTextSafe(document.getElementById('evalDraftArea').value, '人事考課ドラフトをコピーしました！');
   });
@@ -3097,6 +3219,40 @@
     document.getElementById('partyEditModal').classList.remove('open');
   });
   document.getElementById('btnSavePartyEdit').addEventListener('click', savePartyEdit);
+  document.getElementById('partyEditRows').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-look]');
+    if (!btn) return;
+    const roleInput = document.getElementById('heroRoleInput');
+    const prevRole = document.querySelector('#partyEditRows .look-btn.selected')?.dataset.role;
+    document.querySelectorAll('#partyEditRows .look-btn').forEach((b) => {
+      b.classList.toggle('selected', b === btn);
+      b.setAttribute('aria-checked', String(b === btn));
+    });
+    // Follow the look's default job name unless the player typed their own
+    if (!roleInput.value.trim() || roleInput.value === prevRole) roleInput.value = btn.dataset.role;
+  });
+
+  // Plan (今週のクエスト)
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-open-plan]');
+    if (btn) openPlanModal(Number(btn.dataset.openPlan));
+  });
+  document.getElementById('btnSavePlan').addEventListener('click', savePlan);
+  document.getElementById('btnClosePlanModal').addEventListener('click', () => {
+    document.getElementById('planModal').classList.remove('open');
+  });
+
+  // Check: achievement of this week's quest
+  document.getElementById('achieveRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-achieve]');
+    if (!btn) return;
+    battleState.achieve = btn.dataset.achieve;
+    document.querySelectorAll('#achieveRow .achieve-btn').forEach((b) => {
+      b.classList.toggle('selected', b === btn);
+      b.setAttribute('aria-checked', String(b === btn));
+    });
+    document.querySelector('#step0 small').textContent = ACHIEVE_META[battleState.achieve].label;
+  });
 
   document.getElementById('btnOpenData').addEventListener('click', () => {
     document.getElementById('importJsonArea').value = '';
@@ -3127,27 +3283,29 @@
     try {
       const parsed = JSON.parse(raw);
       if (!parsed.members || !Array.isArray(parsed.members)) throw new Error('invalid');
-      state = parsed;
+      state = migrateState(parsed) || createFreshState();
       rebuildMonthMap();
       saveState();
       renderAll();
       centerCameraOnIndex(Math.max(1, getCurrentMonthProgress()), true);
       document.getElementById('dataModal').classList.remove('open');
-      showToast('チームデータを読み込みました！', 'icon_key');
+      showToast('バックアップを読み込みました', 'icon_key');
     } catch (e) {
       showToast('JSONの形式が正しくありません。', 'icon_bug');
     }
   });
 
   document.getElementById('btnResetDemo').addEventListener('click', () => {
-    state = createDefaultState();
+    if (!window.confirm('すべての日誌・ボス戦の記録・キャラを消去して最初からやり直します。よろしいですか？')) return;
+    state = createFreshState();
+    isFirstRun = true;
     rebuildMonthMap();
-    document.getElementById('journalDateInput').value = getNextWorkdayIso();
+    document.getElementById('journalDateInput').value = getDefaultJournalIso();
     saveState();
     renderAll();
     centerCameraOnIndex(Math.max(1, getCurrentMonthProgress()), true);
     document.getElementById('dataModal').classList.remove('open');
-    showToast('初期デモ状態にリセットしました。', 'icon_coffee');
+    openPartyEditModal();
   });
 
   // Sound toggle
@@ -3246,7 +3404,7 @@
   mqMobile.addEventListener('change', () => { closeComposer(); closeMenu(); });
 
   // Backdrop click to close modals
-  ['bossModal', 'evalModal', 'partyEditModal', 'dataModal'].forEach((id) => {
+  ['bossModal', 'evalModal', 'partyEditModal', 'dataModal', 'planModal'].forEach((id) => {
     const el = document.getElementById(id);
     el.addEventListener('click', (e) => {
       if (e.target === el) el.classList.remove('open');
@@ -3258,7 +3416,7 @@
   window.onload = function() {
     document.querySelectorAll('img[data-sprite]').forEach((img) => { img.src = SPRITES[img.dataset.sprite]; });
     rebuildMonthMap();
-    document.getElementById('journalDateInput').value = getNextWorkdayIso();
+    document.getElementById('journalDateInput').value = getDefaultJournalIso();
     updatePowerMeter('');
     renderAll();
     resizeCanvas();
@@ -3266,6 +3424,8 @@
     preloadSprites(() => {
       requestAnimationFrame(drawWorld);
     });
+    if (isFirstRun) setTimeout(openPartyEditModal, 400);
+    else saveState(); // persist data migrated from the old team version
   };
 })();
 </script>
